@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f2f2f7">
+<title>Quant Lab: CFA Level I</title>
+<meta name="claude:search" content="An interactive study tool for CFA Level I quantitative topics. Pick a concept (time value of money, bond price, NPV, WACC, portfolio risk, options and more), type any numbers, and see the step-by-step working and a chart. Each concept has a quiz mode with random numbers. Clean light and dark layout with a sidebar of concepts. Also called a formula calculator or finance concept lab.">
+<style>/* Quant Lab, built like an Apple app. System fonts, system colours, inset grouped lists. */
+:root{color-scheme:light dark;
+  --bg:#f2f2f7;--cell:#fff;--cell2:#f2f2f7;--label:#000;--l2:rgba(60,60,67,.6);--l3:rgba(60,60,67,.3);--sep:rgba(60,60,67,.18);--fill:rgba(120,120,128,.12);--fill2:rgba(120,120,128,.2);
+  --blue:#007aff;--green:#34c759;--red:#ff3b30;--orange:#ff9500;--press:#d1d1d6;--card:#fff;
+  --c1:#007aff;--c2:#ff9500;--c3:#34c759;--c4:#af52de;
+  --s1:#007aff;--s2:#ff9500;--s3:#34c759;--s4:#af52de;--s5:#ff2d55;--s6:#30b0c7;--s7:#5856d6;--s8:#ff3b30;--s9:#8e8e93;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --disp:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",sans-serif;
+  --round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.22,.9,.28,1)}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--cell:#1c1c1e;--cell2:#2c2c2e;--label:#fff;--l2:rgba(235,235,245,.6);--l3:rgba(235,235,245,.3);--sep:rgba(84,84,88,.65);--fill:rgba(120,120,128,.24);--fill2:rgba(120,120,128,.36);
+  --blue:#0a84ff;--green:#30d158;--red:#ff453a;--orange:#ff9f0a;--press:#3a3a3c;--card:#1c1c1e;--c1:#0a84ff;--c2:#ff9f0a;--c3:#30d158;--c4:#bf5af2;
+  --s1:#0a84ff;--s2:#ff9f0a;--s3:#30d158;--s4:#bf5af2;--s5:#ff375f;--s6:#40c8e0;--s7:#5e5ce6;--s8:#ff453a;--s9:#98989d}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--label);font:17px/1.35 var(--sans);letter-spacing:-.022em;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow:hidden}
+button,input,select{font:inherit;letter-spacing:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+#app{display:flex;height:100dvh}
+#side,#main{height:100dvh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;position:relative}
+#side{width:100%;background:var(--bg)}
+#main{display:none;width:100%;background:var(--bg)}
+body.in-detail #side{display:none}body.in-detail #main{display:block;animation:push .36s var(--ease)}
+@keyframes push{from{transform:translateX(34%);opacity:.4}to{transform:none;opacity:1}}
+body.popping #side{animation:pop .3s var(--ease)}@keyframes pop{from{transform:translateX(-18%);opacity:.5}to{transform:none;opacity:1}}
+@media(min-width:900px){body.in-detail #side{display:block}#side{width:340px;flex:none;border-right:.5px solid var(--sep)}#main{display:block!important;flex:1;animation:none!important}.back{display:none!important}}
+@media(prefers-reduced-motion:reduce){body.in-detail #main,body.popping #side{animation:none}}
+.inner{max-width:720px;margin:0 auto;padding:0 16px 56px}
+#side .inner{padding-bottom:40px}
+/* navigation bar */
+.nb{position:sticky;top:0;z-index:20;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 6px;background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom:.5px solid transparent;transition:border-color .2s}
+.nb.on{border-bottom-color:var(--sep)}
+.nb .nt{position:absolute;left:50%;transform:translateX(-50%);font-weight:600;font-size:17px;opacity:0;transition:opacity .18s;max-width:56%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nb.on .nt{opacity:1}
+.back{display:flex;align-items:center;gap:2px;border:0;background:none;color:var(--blue);font-size:17px;padding:8px 8px 8px 2px;cursor:pointer;border-radius:10px}
+.back svg{width:12px;height:20px;flex:none}.back:active{opacity:.4}
+.tbtn{border:0;background:none;color:var(--blue);font-size:17px;padding:8px 10px;cursor:pointer}
+.tbtn:active{opacity:.4}
+/* large title */
+.lt{font:700 34px/1.1 var(--disp);letter-spacing:-.034em;margin:2px 0 4px}
+.over{font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;margin:6px 0 0}
+.sub{color:var(--l2);font-size:15px;line-height:1.4;margin:6px 0 14px}
+/* search field */
+.srch{position:relative;margin:6px 0 4px}
+.srch input{width:100%;height:36px;border:0;border-radius:10px;background:var(--fill);padding:0 12px 0 32px;font-size:17px;outline:none}
+.srch input::placeholder{color:var(--l2)}
+.srch svg{position:absolute;left:10px;top:9px;width:16px;height:16px;color:var(--l2)}
+/* grouped lists */
+.gh{font-size:13px;text-transform:uppercase;color:var(--l2);padding:22px 16px 7px;letter-spacing:-.01em;display:flex;gap:8px;align-items:center}
+.gf{font-size:13px;color:var(--l2);padding:7px 16px 0;line-height:1.4}
+.grp{background:var(--cell);border-radius:12px;overflow:hidden}
+.r{display:flex;align-items:center;gap:12px;min-height:46px;padding:7px 16px;position:relative;cursor:pointer;transition:background .12s}
+.r+.r::before,.fld+.fld::before,.kv+.kv::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
+.r.hasic+.r.hasic::before{left:64px}
+.r:active{background:var(--press)}
+.r .rt{flex:1;min-width:0}.r .tt{display:block;line-height:1.25}.r .ss{display:block;font-size:13px;color:var(--l2);line-height:1.3}
+.r .tr{color:var(--l2);font-size:15px;white-space:nowrap}
+.r .ck{color:var(--blue);font-weight:700}
+.chev{width:8px;height:14px;flex:none;color:var(--l3)}
+.r.on{background:color-mix(in srgb,var(--blue) 14%,var(--cell))}
+.ic{flex:none;min-width:36px;height:30px;padding:0 5px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font:700 13px/1 var(--round);letter-spacing:0;background:var(--sc,var(--s9))}
+.ic.big{min-width:30px;font-size:15px}
+.s1{--sc:var(--s1)}.s2{--sc:var(--s2)}.s3{--sc:var(--s3)}.s4{--sc:var(--s4)}.s5{--sc:var(--s5)}.s6{--sc:var(--s6)}.s7{--sc:var(--s7)}.s8{--sc:var(--s8)}.s9{--sc:var(--s9)}
+.over,.lt .nm{color:var(--sc,var(--blue))}
+.lt .nm{font-family:var(--round);margin-right:8px}
+.cellpad{padding:14px 16px}
+.cellpad p{margin:0}.cellpad p+p{margin-top:10px}
+.body{font-size:17px;line-height:1.45}
+.fm{font:15px/1.5 var(--mono);letter-spacing:0;word-break:break-word;margin:0}
+.lab{font-size:13px;font-weight:600;color:var(--l2);text-transform:uppercase;margin:0 0 6px;letter-spacing:.01em}
+.lab.warn{color:var(--orange)}.lab.good{color:var(--green)}
+/* segmented control (3 segments) */
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--fill);border-radius:9px;padding:2px;margin:14px 0 4px;height:34px}
+.seg::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px)/3);border-radius:7px;background:var(--cell2);box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);transform:translateX(calc(var(--i,0)*100%));transition:transform .28s var(--ease)}
+@media(prefers-color-scheme:light){.seg::before{background:#fff}}
+.seg button{position:relative;z-index:1;border:0;background:none;font-size:14px;font-weight:600;cursor:pointer;border-radius:7px}
+/* fields */
+.fld{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 16px;position:relative}
+.fld>.lb{flex:1;min-width:0;font-size:17px}
+.fld .fv{display:flex;align-items:center;gap:6px;flex:none;max-width:56%}
+.fld input{width:132px;border:0;background:none;text-align:right;font-size:17px;color:var(--blue);outline:none;padding:6px 0;font-variant-numeric:tabular-nums;min-width:0}
+.fld input:focus{color:var(--label)}
+.fld em{font-style:normal;color:var(--l2);font-size:15px}
+.fld select{border:0;background:none;color:var(--blue);text-align:right;text-align-last:right;font-size:17px;padding:6px 0;max-width:100%;outline:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.fld.col{flex-direction:column;align-items:stretch;gap:2px;padding-top:10px}
+.fld.col .fv{max-width:none}.fld.col input{width:100%;text-align:left}
+.fld.col>.lb{font-size:15px;color:var(--l2)}
+.fld.ro input{color:var(--label)}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;position:relative;align-items:baseline}
+.kv span:first-child{color:var(--l2);font-size:15px}.kv b,.kv .n{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+/* buttons */
+.btn{border:0;border-radius:999px;background:var(--fill);color:var(--blue);font-weight:600;font-size:15px;padding:9px 18px;cursor:pointer;transition:transform .12s var(--ease),opacity .12s;display:inline-flex;align-items:center;gap:6px}
+.btn:active{transform:scale(.95);opacity:.7}
+.btn.pri{background:var(--blue);color:#fff}.btn.full{width:100%;justify-content:center;padding:14px;font-size:17px;border-radius:14px}
+.btn:disabled{opacity:.4}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.btns.sp{justify-content:space-between}
+/* result */
+.res{padding:18px 16px 6px}
+.res .bl{font-size:15px;color:var(--l2)}
+.res .bv{font:700 44px/1.1 var(--round);letter-spacing:-.03em;margin:2px 0 8px;word-break:break-word;font-variant-numeric:tabular-nums}
+.err{color:var(--red);font-weight:600;padding:14px 16px}
+.fbk{padding:14px 16px;border-radius:12px;margin:14px 0 0;line-height:1.4}
+.fbk.ok{background:color-mix(in srgb,var(--green) 16%,var(--cell));color:var(--label)}.fbk.no{background:color-mix(in srgb,var(--red) 14%,var(--cell))}
+.fbk b:first-child{display:block;font-size:17px;margin-bottom:2px}
+.ans{display:flex;gap:10px;padding:8px 16px 12px;align-items:center}
+.ans input{flex:1;height:44px;border:0;border-radius:10px;background:var(--fill);padding:0 14px;font-size:20px;font-variant-numeric:tabular-nums;outline:none}
+.ans input:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 35%,transparent)}
+/* switch */
+.swrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;min-height:50px}
+.sw{-webkit-appearance:none;appearance:none;width:51px;height:31px;border-radius:99px;background:var(--fill2);position:relative;flex:none;cursor:pointer;transition:background .25s;margin:0}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform .25s var(--ease)}
+.sw:checked{background:var(--green)}.sw:checked::after{transform:translateX(20px)}
+/* charts */
+.chartcard{padding:14px 12px 8px}
+.chartcard h3{font:600 17px/1.25 var(--sans);margin:0 4px 2px}
+.axcap{font-size:13px;color:var(--l2);margin:0 4px 6px}
+.chart{position:relative;width:100%}.chart svg{display:block;max-width:100%;overflow:visible}
+.gl{stroke:var(--sep);stroke-width:.5}.ax{stroke:var(--l3);stroke-width:1}.rl{stroke:var(--l2);stroke-width:1;stroke-dasharray:3 4;opacity:.8}.cx{stroke:var(--l2);stroke-width:1}
+.tx{fill:var(--l2);font:11px var(--sans);letter-spacing:0}.vl{fill:var(--label);font:600 11px var(--sans);letter-spacing:0}.mk{fill:var(--label);font:600 12px var(--sans);paint-order:stroke;stroke:var(--card);stroke-width:3px;letter-spacing:0}
+.bar{cursor:default}.bar:active{opacity:.8}
+.lg{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:13px;color:var(--l2);margin:2px 4px 6px}.lg span{display:flex;align-items:center;gap:6px}
+#tip{position:fixed;display:none;pointer-events:none;z-index:99;background:color-mix(in srgb,var(--cell) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.4;box-shadow:0 8px 28px rgba(0,0,0,.22);letter-spacing:0}
+.sw2{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+details.dt{margin:2px 4px}details summary{font-size:13px;color:var(--blue);cursor:pointer;padding:6px 0}
+.dtab{width:100%;border-collapse:collapse;margin:2px 0 8px}.dtab th,.dtab td{font-size:13px;padding:6px 4px;border-top:.5px solid var(--sep);text-align:left}.dtab .n{text-align:right;font-variant-numeric:tabular-nums}
+.steps{margin:0;padding:12px 16px 12px 38px}.steps li{margin:6px 0;font:14.5px/1.5 var(--mono);letter-spacing:0;word-break:break-word}
+.keys{padding:12px 16px 14px;border-top:.5px solid var(--sep)}.keys code{font:14.5px/1.5 var(--mono);letter-spacing:0;word-break:break-word}
+/* map */
+.mapwrap{overflow-x:auto;padding:4px 0 8px;-webkit-overflow-scrolling:touch}.mapwrap svg{display:block}
+.mh{font:600 12px var(--sans);fill:var(--l2);letter-spacing:0}
+.me{fill:none;stroke:var(--l3);stroke-width:1.2;transition:opacity .15s,stroke .15s}
+.mn rect:first-child{fill:var(--cell2);stroke:var(--sep);stroke-width:.5}.mn .mb{fill:var(--sc)}
+.mn text{fill:var(--label);font:13px var(--sans);letter-spacing:0}.mn{cursor:pointer}
+.dim .me,.dim .mn{opacity:.18}.dim .me.hl{opacity:1;stroke:var(--blue);stroke-width:2}.dim .mn.hl{opacity:1}
+.mapwrap .mn rect:first-child{fill:var(--cell)}
+@media(prefers-color-scheme:light){.mapwrap .mn rect:first-child{fill:#f7f7fa}}
+.fit-step{color:var(--l2);font-size:13px;padding:0 16px}
+.pn{display:grid;gap:10px;margin-top:14px}
+.empty{color:var(--l2);text-align:center;padding:40px 0}
+.hero-note{padding:56px 24px;text-align:center;color:var(--l2)}
+@media(max-width:899px){.hero-note{display:none}}
+.ans input{min-width:0;flex:1 1 auto}.ans .btn{flex:0 0 auto}
+.rt,.tt,.ss{min-width:0;overflow-wrap:anywhere}
+.cellpad p+p{margin-top:8px}
+</style></head><body>
+<div id="app"><aside id="side"></aside><main id="main"></main></div>
+<div id="tip"></div>
+<script>/* Calculators. Pure functions, no DOM. Works in browser (global CALCS) and node. */
+(function (G) {
+'use strict';
+const pw = Math.pow, abs = Math.abs, sqrt = Math.sqrt, ex = Math.exp, ln = Math.log;
+const f = (n, d = 2) => Number.isFinite(n) ? n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—';
+const grid = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
+const sum = a => a.reduce((s, x) => s + x, 0);
+const nums = s => String(s).split(/[,;\s]+/).filter(Boolean).map(Number);
+const bad = m => { throw new Error(m); };
+
+function normCdf(z) {
+  const t = 1 / (1 + 0.2316419 * abs(z)), d = 0.3989423 * ex(-z * z / 2);
+  const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+  return z > 0 ? 1 - p : p;
+}
+const npdf = (x, m, s) => ex(-0.5 * ((x - m) / s) ** 2) / (s * sqrt(2 * Math.PI));
+function lgamma(x) {
+  const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  let y = x, t = x + 5.5; t -= (x + 0.5) * ln(t); let s = 1.000000000190015;
+  for (let j = 0; j < 6; j++) s += c[j] / ++y;
+  return -t + ln(2.5066282746310005 * s / x);
+}
+const tpdf = (x, df) => ex(lgamma((df + 1) / 2) - lgamma(df / 2)) / sqrt(df * Math.PI) * pw(1 + x * x / df, -(df + 1) / 2);
+const TDF = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 60, 120];
+const TT = {
+  10: [6.314, 2.920, 2.353, 2.132, 2.015, 1.943, 1.895, 1.860, 1.833, 1.812, 1.796, 1.782, 1.771, 1.761, 1.753, 1.746, 1.740, 1.734, 1.729, 1.725, 1.721, 1.717, 1.714, 1.711, 1.708, 1.706, 1.703, 1.701, 1.699, 1.697, 1.684, 1.671, 1.658],
+  5: [12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093, 2.086, 2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042, 2.021, 2.000, 1.980],
+  1: [63.657, 9.925, 5.841, 4.604, 4.032, 3.707, 3.499, 3.355, 3.250, 3.169, 3.106, 3.055, 3.012, 2.977, 2.947, 2.921, 2.898, 2.878, 2.861, 2.845, 2.831, 2.819, 2.807, 2.797, 2.787, 2.779, 2.771, 2.763, 2.756, 2.750, 2.704, 2.660, 2.617]
+};
+function tcrit(df, lvl) { let k = 0; for (let i = 0; i < TDF.length; i++) if (TDF[i] <= df) k = i; return TT[lvl][k]; }
+
+const npvf = (cost, cfs, r) => -cost + cfs.reduce((s, c, t) => s + c / pw(1 + r, t + 1), 0);
+function irr(cost, cfs) {
+  let lo = -0.95, hi = 10, flo = npvf(cost, cfs, lo);
+  const fhi = npvf(cost, cfs, hi);
+  if (!(flo * fhi < 0)) return null;
+  for (let k = 0; k < 200; k++) { const mid = (lo + hi) / 2, fm = npvf(cost, cfs, mid); if (flo * fm <= 0) hi = mid; else { lo = mid; flo = fm; } }
+  return (lo + hi) / 2;
+}
+function bondPrice(face, cpn, y, yrs, m) {
+  const N = Math.round(yrs * m), c = face * cpn / 100 / m, i = y / 100 / m;
+  if (abs(i) < 1e-12) return c * N + face;
+  return c * (1 - pw(1 + i, -N)) / i + face / pw(1 + i, N);
+}
+function bondRisk(face, cpn, y, yrs, m) {
+  const N = Math.round(yrs * m), c = face * cpn / 100 / m, i = y / 100 / m;
+  let P = 0, tw = 0, cv = 0;
+  for (let k = 1; k <= N; k++) { const cf = c + (k === N ? face : 0), pv = cf / pw(1 + i, k); P += pv; tw += k * pv; cv += cf * k * (k + 1) / pw(1 + i, k + 2); }
+  const mac = tw / P / m; return { P, mac, mod: mac / (1 + i), cx: cv / P / (m * m) };
+}
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+const C = [];
+const add = o => C.push(o);
+const QM = 'Quantitative Methods', PM = 'Portfolio Management', CI = 'Corporate Issuers', FS = 'Financial Statement Analysis', EQ = 'Equity Investments', FI = 'Fixed Income', DV = 'Derivatives', EC = 'Economics', AI = 'Alternative Investments';
+const SEL_M = [[1, 'Once a year'], [2, 'Twice a year'], [4, 'Quarterly'], [12, 'Monthly']];
+
+/* ---------------- QUANTITATIVE METHODS ---------------- */
+add({
+  id: 'fv', g: QM, t: 'Future value: money moving forward', bb: 'Compound',
+  idea: 'Money you invest earns interest, and next year that interest earns interest too. The multiplier (1 + r)ⁿ simply means “grow by r, n times in a row”. The gap between the two lines in the chart is interest earning interest.',
+  formula: 'FV = PV × (1 + r/m)^(m × n)',
+  trap: 'The rate and the number of periods must use the same unit. A monthly rate goes with months (n × 12), not years.',
+  sane: 'FV must be bigger than PV. If your answer is smaller, you divided when you should have multiplied.',
+  rel: ['pv', 'ear', 'annuity'],
+  in: [{ k: 'pv', l: 'Amount invested today (PV)', v: '1000', gen: [500, 50000, 0] }, { k: 'r', l: 'Interest rate per year', v: '8', u: '%', gen: [3, 15, 1] }, { k: 'n', l: 'Number of years', v: '10', u: 'years', gen: [2, 25, 0] }, { k: 'm', l: 'Compounded how often?', v: '1', sel: SEL_M, gen: 'pick' }],
+  calc(v) {
+    if (v.n < 0) bad('Years cannot be negative.');
+    const i = v.r / 100 / v.m, N = v.n * v.m, fac = pw(1 + i, N), FV = v.pv * fac, simple = v.pv * (1 + v.r / 100 * v.n);
+    return {
+      out: [{ l: 'Future value', v: FV, main: 1 }, { l: 'Total interest earned', v: FV - v.pv }, { l: '…of which interest on interest', v: FV - simple }],
+      steps: [`Rate per period = ${f(v.r, 2)}% ÷ ${v.m} = ${f(i * 100, 4)}%`, `Number of periods = ${v.n} × ${v.m} = ${f(N, 0)}`, `Growth factor = (1 + ${f(i, 6)})^${f(N, 0)} = ${f(fac, 6)}`, `FV = ${f(v.pv)} × ${f(fac, 6)} = ${f(FV)}`],
+      keys: `${f(1 + i, 6)}  xʸ  ${f(N, 0)}  =  ×  ${v.pv}  =`,
+      charts: [{ type: 'line', t: 'Value of the investment over time', xl: 'Years', yl: 'Value', d: 0,
+        series: [{ n: 'With compounding', p: grid(0, v.n, Math.min(60, Math.max(4, Math.ceil(v.n)))).map(t => [t, v.pv * pw(1 + i, t * v.m)]) },
+          { n: 'Simple interest (no interest on interest)', p: grid(0, v.n, 2).map(t => [t, v.pv * (1 + v.r / 100 * t)]), ls: 1 }],
+        marks: [{ x: v.n, y: FV, l: f(FV, 0) }] }]
+    };
+  }
+});
+
+add({
+  id: 'pv', g: QM, t: 'Present value: bringing money back to today', bb: 'Discount',
+  idea: 'A payment you get later is worth less today, because today’s money could have been earning interest meanwhile. Discounting removes that growth: divide by the very factor you would multiply by to go forward. Every valuation in the course (bonds, shares, projects) is built from this one move.',
+  formula: 'PV = FV ÷ (1 + r/m)^(m × n)',
+  trap: 'Use the full number of periods until the money arrives. One year too few or too many gives a different, plausible-looking answer.',
+  sane: 'PV must be smaller than FV (for a positive rate). If it is bigger, you multiplied instead of dividing.',
+  rel: ['fv', 'annuity', 'npv', 'bond'],
+  in: [{ k: 'fv', l: 'Amount you will receive (FV)', v: '100000', gen: [10000, 500000, 0] }, { k: 'r', l: 'Discount rate per year', v: '5', u: '%', gen: [3, 12, 1] }, { k: 'n', l: 'Years until you receive it', v: '6', u: 'years', gen: [2, 15, 0] }, { k: 'm', l: 'Compounded how often?', v: '1', sel: SEL_M, gen: 'pick' }],
+  calc(v) {
+    const i = v.r / 100 / v.m, N = v.n * v.m, fac = pw(1 + i, N), PV = v.fv / fac, i2 = (v.r + 2) / 100 / v.m;
+    return {
+      out: [{ l: 'Present value', v: PV, main: 1 }, { l: 'Value lost by waiting', v: v.fv - PV }],
+      steps: [`Rate per period = ${f(v.r)}% ÷ ${v.m} = ${f(i * 100, 4)}%`, `Number of periods = ${v.n} × ${v.m} = ${f(N, 0)}`, `Discount factor = (1 + ${f(i, 6)})^${f(N, 0)} = ${f(fac, 6)}`, `PV = ${f(v.fv)} ÷ ${f(fac, 6)} = ${f(PV)}`],
+      keys: `${f(1 + i, 6)}  xʸ  ${f(N, 0)}  =  then  ${v.fv}  ÷  (that answer)  =`,
+      charts: [{ type: 'line', t: `What ${f(v.fv, 0)} is worth today, by how long you wait for it`, xl: 'Years until you receive it', yl: 'Value today', d: 0,
+        series: [{ n: `At ${f(v.r, 1)}%`, p: grid(0, v.n, Math.min(60, Math.max(4, Math.ceil(v.n)))).map(t => [t, v.fv / pw(1 + i, t * v.m)]) },
+          { n: `At ${f(v.r + 2, 1)}% (a higher rate shrinks it faster)`, p: grid(0, v.n, Math.min(60, Math.max(4, Math.ceil(v.n)))).map(t => [t, v.fv / pw(1 + i2, t * v.m)]), ls: 1 }],
+        marks: [{ x: v.n, y: PV, l: f(PV, 0) }] }]
+    };
+  }
+});
+
+add({
+  id: 'ear', g: QM, t: 'Effective annual rate (EAR)', bb: 'Compound',
+  idea: 'A bank quotes a yearly rate but pays it in slices (monthly, quarterly). Each slice starts earning interest straight away, so you end up with slightly more than the quoted rate. EAR is the true one-year growth after all those slices. More slices means a higher EAR, with less and less extra each time.',
+  formula: 'EAR = (1 + r/m)^m − 1',
+  trap: 'Divide the rate by m first, then compound m times. Do not compound at the full yearly rate.',
+  sane: 'EAR is always above the quoted rate (unless it is compounded once a year, where they are equal).',
+  rel: ['fv', 'bond', 'fisher'],
+  in: [{ k: 'r', l: 'Quoted (nominal) rate per year', v: '6', u: '%', gen: [3, 14, 1] }, { k: 'm', l: 'Paid how often?', v: '12', sel: [[2, 'Twice a year'], [4, 'Quarterly'], [12, 'Monthly'], [52, 'Weekly'], [365, 'Daily']], gen: 'pick' }],
+  calc(v) {
+    const p = v.r / 100 / v.m, EAR = pw(1 + p, v.m) - 1, nom = v.r;
+    const opts = [[1, 'Yearly'], [2, 'Half-yearly'], [4, 'Quarterly'], [12, 'Monthly'], [52, 'Weekly'], [365, 'Daily']];
+    const bars = opts.map(([m, l]) => ({ l, v: (pw(1 + v.r / 100 / m, m) - 1) * 100 - nom, c: m === v.m ? 1 : 0 }));
+    bars.push({ l: 'Continuous', v: (ex(v.r / 100) - 1) * 100 - nom, c: 0 });
+    return {
+      out: [{ l: 'Effective annual rate', v: EAR * 100, u: '%', d: 3, main: 1 }, { l: 'Rate per period', v: p * 100, u: '%', d: 4 }, { l: 'Extra over the quoted rate', v: EAR * 100 - nom, u: ' points', d: 3 }],
+      steps: [`Rate per period = ${f(v.r)}% ÷ ${v.m} = ${f(p * 100, 4)}%`, `Growth over one year = (1 + ${f(p, 6)})^${v.m} = ${f(1 + EAR, 6)}`, `EAR = ${f(1 + EAR, 6)} − 1 = ${f(EAR * 100, 3)}%`],
+      keys: `${f(1 + p, 6)}  xʸ  ${v.m}  =  −  1  =  (× 100 for %)`,
+      charts: [{ type: 'bar', t: `Extra return from compounding more often (points above ${f(nom, 1)}% quoted)`, bars, d: 3, u: '' }]
+    };
+  }
+});
+
+add({
+  id: 'annuity', g: QM, t: 'Annuities: a stream of equal payments', bb: 'Discount',
+  idea: 'An annuity is the same payment repeated each period (rent, loan instalments, a pension). Its value is just each payment discounted by its own waiting time, added up. The bar chart shows why: early payments are worth almost their face value, late ones much less.',
+  formula: 'PV = PMT × [1 − (1 + r)^−n] ÷ r      FV = PMT × [(1 + r)^n − 1] ÷ r      (annuity due: × (1 + r))',
+  trap: '“Ordinary” means payments at the END of each period. If the first payment is today (annuity due), multiply by (1 + r).',
+  sane: 'PV of the stream must be less than payment × n. FV must be more than payment × n.',
+  rel: ['pv', 'loan', 'perp', 'npv'],
+  in: [{ k: 'pmt', l: 'Payment each period', v: '1000', gen: [500, 10000, 0] }, { k: 'r', l: 'Rate per period', v: '7', u: '%', gen: [3, 12, 1] }, { k: 'n', l: 'Number of payments', v: '10', gen: [3, 20, 0] }, { k: 'due', l: 'When is each payment made?', v: '0', sel: [[0, 'End of each period (ordinary)'], [1, 'Start of each period (due)']] }],
+  calc(v) {
+    const i = v.r / 100; if (i === 0) bad('Use a rate above 0%.');
+    const o = 1 + (v.due ? i : 0), PV = v.pmt * (1 - pw(1 + i, -v.n)) / i * o, FV = v.pmt * (pw(1 + i, v.n) - 1) / i * o;
+    const bars = []; for (let k = 0; k < Math.min(v.n, 40); k++) { const t = v.due ? k : k + 1; bars.push({ l: String(t), v: v.pmt / pw(1 + i, t) }); }
+    return {
+      out: [{ l: 'Present value of the stream', v: PV, main: 1 }, { l: 'Future value of the stream', v: FV }, { l: 'Total of the payments (no interest)', v: v.pmt * v.n }],
+      steps: [`Discount factor = (1 + ${f(i, 4)})^−${v.n} = ${f(pw(1 + i, -v.n), 6)}`, `PV = ${f(v.pmt)} × (1 − ${f(pw(1 + i, -v.n), 6)}) ÷ ${f(i, 4)}${v.due ? ' × ' + f(1 + i, 4) + ' (due)' : ''} = ${f(PV)}`, `FV = ${f(v.pmt)} × (${f(pw(1 + i, v.n), 6)} − 1) ÷ ${f(i, 4)}${v.due ? ' × ' + f(1 + i, 4) + ' (due)' : ''} = ${f(FV)}`],
+      keys: `On a basic calculator, find (1+r)^n with xʸ first, then follow the formula. (BA II Plus: set N, I/Y, PMT, then CPT PV.)`,
+      charts: [{ type: 'bar', t: `What each payment is worth today${v.n > 40 ? ' (first 40 shown)' : ''}`, bars, d: 0, u: '', xl: 'Payment number' }]
+    };
+  }
+});
+
+add({
+  id: 'perp', g: QM, t: 'Perpetuities: payments that never stop', bb: 'Discount',
+  idea: 'If a payment lasts forever, its value is one clean fraction: payment ÷ rate. If the payment also grows each year, subtract the growth from the rate in the bottom. This single idea becomes the dividend discount model for shares.',
+  formula: 'Level: PV = C ÷ r      Growing: PV = C₁ ÷ (r − g)',
+  trap: 'In the growing formula the payment on top is NEXT period’s payment (C₁). And r must be larger than g or the formula breaks.',
+  sane: 'A higher rate must give a lower value. As r approaches g the value explodes.',
+  rel: ['ddm', 'annuity', 'pv'],
+  in: [{ k: 'c', l: 'Next payment (C₁)', v: '100', gen: [20, 500, 0] }, { k: 'r', l: 'Required rate (r)', v: '8', u: '%', gen: [5, 12, 1] }, { k: 'g', l: 'Growth rate of the payment (g)', v: '3', u: '%', gen: [0, 4, 1] }],
+  calc(v) {
+    if (v.r <= v.g) bad('The rate r must be greater than the growth rate g.'); if (v.r <= 0) bad('Use a rate above 0%.');
+    const r = v.r / 100, g = v.g / 100, lvl = v.c / r, gro = v.c / (r - g), lo = Math.max(g * 100 + 0.5, 0.5), hi = Math.max(v.r * 2, v.g + 10);
+    return {
+      out: [{ l: 'Value if the payment grows at g', v: gro, main: 1 }, { l: 'Value if the payment stays level', v: lvl }],
+      steps: [`Level: ${f(v.c)} ÷ ${f(r, 4)} = ${f(lvl)}`, `Growing: ${f(v.c)} ÷ (${f(r, 4)} − ${f(g, 4)}) = ${f(v.c)} ÷ ${f(r - g, 4)} = ${f(gro)}`],
+      keys: `${v.c}  ÷  (${f(r, 4)}  −  ${f(g, 4)})  =`,
+      charts: [{ type: 'line', t: 'Value as the required rate changes', xl: 'Required rate (%)', yl: 'Value', d: 0,
+        series: [{ n: `Growing at ${f(v.g, 1)}%`, p: grid(lo, hi, 80).map(x => [x, v.c / (x / 100 - g)]) }, { n: 'Level (no growth)', p: grid(Math.max(lo, 0.5), hi, 80).map(x => [x, v.c / (x / 100)]), ls: 1 }],
+        marks: [{ x: v.r, y: gro, l: f(gro, 1) }], ymax: gro * 3 }]
+    };
+  }
+});
+
+add({
+  id: 'loan', g: QM, t: 'Loan instalment (EMI) and amortisation', bb: 'Discount',
+  idea: 'A loan is an annuity seen from the lender’s side: the amount you borrow equals the present value of all your instalments. Each instalment pays that period’s interest first, and whatever is left cuts the balance. Early on most of it is interest; later most is principal.',
+  formula: 'PMT = Loan × i ÷ [1 − (1 + i)^−N]     (i = rate per period, N = number of instalments)',
+  trap: 'Use the rate per instalment period (annual ÷ 12 for monthly) and the total number of instalments (years × 12).',
+  sane: 'Total paid is more than the loan. Longer tenure means a lower instalment but much more interest.',
+  rel: ['annuity', 'pv'],
+  in: [{ k: 'L', l: 'Loan amount', v: '1000000', gen: [200000, 5000000, 0] }, { k: 'r', l: 'Interest rate per year', v: '9', u: '%', gen: [6, 14, 1] }, { k: 'y', l: 'Loan tenure', v: '20', u: 'years', gen: [5, 25, 0] }, { k: 'm', l: 'Instalments per year', v: '12', sel: [[12, 'Monthly'], [4, 'Quarterly'], [2, 'Half-yearly'], [1, 'Yearly']] }],
+  calc(v) {
+    const i = v.r / 100 / v.m, N = Math.round(v.y * v.m); if (i <= 0) bad('Use a rate above 0%.');
+    const P = v.L * i / (1 - pw(1 + i, -N)); let bal = v.L; const balPts = [[0, bal]], ip = [], pp = []; let yi = 0, yp = 0;
+    for (let k = 1; k <= N; k++) { const intr = bal * i, pr = P - intr; bal -= pr; yi += intr; yp += pr; if (k % v.m === 0) { balPts.push([k / v.m, Math.max(bal, 0)]); ip.push([k / v.m, yi]); pp.push([k / v.m, yp]); yi = 0; yp = 0; } }
+    return {
+      out: [{ l: 'Instalment', v: P, main: 1 }, { l: 'Total you repay', v: P * N }, { l: 'Total interest', v: P * N - v.L }, { l: 'Interest in the first instalment', v: v.L * i }],
+      steps: [`Rate per instalment = ${f(v.r)}% ÷ ${v.m} = ${f(i * 100, 4)}%`, `Number of instalments N = ${v.y} × ${v.m} = ${N}`, `PMT = ${f(v.L)} × ${f(i, 6)} ÷ (1 − (1 + ${f(i, 6)})^−${N})`, `PMT = ${f(P)}`],
+      keys: `(BA II Plus: N=${N}, I/Y=${f(v.r / v.m, 4)}, PV=${v.L}, FV=0, then CPT PMT)`,
+      charts: [{ type: 'line', t: 'Loan balance left, year by year', xl: 'Years', yl: 'Balance', d: 0, series: [{ n: 'Balance', p: balPts }] },
+        { type: 'line', t: 'Where each year’s payments go', xl: 'Year', yl: 'Amount', d: 0, series: [{ n: 'Interest paid in the year', p: ip }, { n: 'Principal repaid in the year', p: pp, ls: 1 }] }]
+    };
+  }
+});
+
+add({
+  id: 'ret', g: QM, t: 'Returns: holding period and annualised', bb: 'Compound',
+  idea: 'Holding period return is the total gain over the whole time you held an asset, as a fraction of what you paid. To compare it with a yearly rate you must annualise it, and that needs compounding: a 40% gain over 3 years is not 13.3% a year, it is a little less, because each year earns on the growing base.',
+  formula: 'HPR = (End price + Income − Start price) ÷ Start price      Annualised = (1 + HPR)^(1/years) − 1',
+  trap: 'Dividing the total return by the number of years overstates the yearly rate. Annualise with the root, not the division.',
+  sane: 'The compound yearly rate is always a bit lower than total ÷ years (when the total is positive and years > 1).',
+  rel: ['geo', 'fv'],
+  in: [{ k: 'p0', l: 'Price you paid', v: '100', gen: [50, 500, 0] }, { k: 'p1', l: 'Price at the end', v: '130', gen: [60, 700, 0] }, { k: 'dv', l: 'Dividends / income received', v: '5', gen: [0, 20, 0] }, { k: 'n', l: 'Years held', v: '3', u: 'years', gen: [1, 8, 0] }],
+  calc(v) {
+    if (v.p0 <= 0 || v.n <= 0) bad('Price paid and years must be above 0.');
+    const h = (v.p1 + v.dv - v.p0) / v.p0, an = pw(1 + h, 1 / v.n) - 1, simple = h / v.n;
+    return {
+      out: [{ l: 'Holding period return', v: h * 100, u: '%', main: 1 }, { l: 'Annualised (compound) return', v: an * 100, u: '%' }, { l: 'Simple average per year (overstates)', v: simple * 100, u: '%' }],
+      steps: [`Gain = ${f(v.p1)} + ${f(v.dv)} − ${f(v.p0)} = ${f(v.p1 + v.dv - v.p0)}`, `HPR = ${f(v.p1 + v.dv - v.p0)} ÷ ${f(v.p0)} = ${f(h * 100)}%`, `Annualised = (1 + ${f(h, 4)})^(1/${v.n}) − 1 = ${f(an * 100)}%`],
+      keys: `${f(1 + h, 6)}  xʸ  ${f(1 / v.n, 6)}  =  −  1  =`,
+      charts: [{ type: 'bar', t: 'Three ways to state the same result', bars: [{ l: 'Total (HPR)', v: h * 100 }, { l: 'Simple ÷ years', v: simple * 100, c: 1 }, { l: 'Compound per year', v: an * 100, c: 2 }], d: 2, u: '%' }]
+    };
+  }
+});
+
+add({
+  id: 'geo', g: QM, t: 'Arithmetic vs geometric average return', bb: 'Average & weigh',
+  idea: 'The arithmetic mean is the simple average of yearly returns. The geometric mean is the single steady yearly return that would give the same final wealth. When returns bounce around, the geometric mean is lower, because a loss hurts more than an equal gain helps (−10% needs +11.1% to recover).',
+  formula: 'Arithmetic = Σr ÷ n      Geometric = [Π(1 + r)]^(1/n) − 1',
+  trap: 'Use the geometric mean for growth over time; the arithmetic mean for a typical single-year expectation.',
+  sane: 'Geometric ≤ arithmetic, with equality only if every return is identical.',
+  rel: ['ret', 'stats'],
+  in: [{ k: 'rs', l: 'Return for each year (type %, comma separated)', v: '12, -8, 20, 5', kind: 'list', gen: R => Array.from({ length: R.i(3, 5) }, () => R.u(-15, 30, 0)).join(', ') }],
+  calc(v) {
+    const a = v.rs; if (a.length < 2) bad('Enter at least two returns.');
+    const am = sum(a) / a.length, prod = a.reduce((p, x) => p * (1 + x / 100), 1), gm = pw(prod, 1 / a.length) - 1;
+    let w = 100; const act = [[0, 100]]; a.forEach((x, k) => { w *= 1 + x / 100; act.push([k + 1, w]); });
+    return {
+      out: [{ l: 'Geometric mean', v: gm * 100, u: '%', main: 1 }, { l: 'Arithmetic mean', v: am, u: '%' }, { l: 'Growth of 100 over the period', v: prod * 100 }],
+      steps: [`Arithmetic = (${a.join(' + ')}) ÷ ${a.length} = ${f(am, 3)}%`, `Growth factors: ${a.map(x => f(1 + x / 100, 4)).join(' × ')} = ${f(prod, 6)}`, `Geometric = ${f(prod, 6)}^(1/${a.length}) − 1 = ${f(gm * 100, 3)}%`],
+      keys: `multiply the growth factors, then  xʸ  ${f(1 / a.length, 6)}  =  −  1`,
+      charts: [{ type: 'line', t: 'Growth of 100: what happened vs what the arithmetic mean suggests', xl: 'Year', yl: 'Value of 100', d: 1,
+        series: [{ n: 'What actually happened', p: act }, { n: `If every year earned ${f(am, 2)}% (arithmetic mean)`, p: grid(0, a.length, a.length).map(t => [t, 100 * pw(1 + am / 100, t)]), ls: 1 }] }]
+    };
+  }
+});
+
+add({
+  id: 'stats', g: QM, t: 'Mean, variance and standard deviation', bb: 'Spread & risk',
+  idea: 'The mean says where the data sits. Variance says how far the values typically wander from it: measure each distance from the mean, square it (so ups and downs both count), average the squares. Standard deviation is the square root, which puts the spread back in the original units.',
+  formula: 'Sample variance = Σ(x − mean)² ÷ (n − 1)      SD = √variance      CV = SD ÷ mean',
+  trap: 'For a sample, divide by (n − 1), not n. Dividing by n is only for the whole population.',
+  sane: 'Variance and SD can never be negative. SD is zero only when all values are equal.',
+  rel: ['prob', 'norm', 'ttest', 'corr'],
+  in: [{ k: 'xs', l: 'Your data (comma separated)', v: '4, 8, 6, 5, 3, 9, 7', kind: 'list', gen: R => Array.from({ length: R.i(5, 8) }, () => R.u(2, 20, 0)).join(', ') }],
+  calc(v) {
+    const a = v.xs, n = a.length; if (n < 2) bad('Enter at least two numbers.');
+    const mean = sum(a) / n, ss = sum(a.map(x => (x - mean) ** 2)), sv = ss / (n - 1), pv = ss / n, s = [...a].sort((x, y) => x - y), med = n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+    return {
+      out: [{ l: 'Sample standard deviation', v: sqrt(sv), d: 3, main: 1 }, { l: 'Mean', v: mean, d: 3 }, { l: 'Sample variance', v: sv, d: 3 }, { l: 'Population standard deviation', v: sqrt(pv), d: 3 }, { l: 'Median', v: med, d: 3 }, { l: 'Coefficient of variation (SD ÷ mean)', v: sqrt(sv) / mean, d: 3 }],
+      steps: [`Mean = ${f(sum(a), 2)} ÷ ${n} = ${f(mean, 3)}`, `Squared distances from the mean: ${a.map(x => f((x - mean) ** 2, 2)).join(', ')}`, `Sum of squares = ${f(ss, 3)}`, `Sample variance = ${f(ss, 3)} ÷ ${n - 1} = ${f(sv, 3)}`, `SD = √${f(sv, 3)} = ${f(sqrt(sv), 3)}`],
+      charts: [{ type: 'bar', t: 'Your data against the mean', bars: a.slice(0, 30).map((x, k) => ({ l: String(k + 1), v: x })), d: 1, u: '', hl: [{ y: mean, l: 'mean ' + f(mean, 2) }] }]
+    };
+  }
+});
+
+add({
+  id: 'prob', g: QM, t: 'Expected value and risk from probabilities', bb: 'Average & weigh',
+  idea: 'When outcomes have different chances, the expected value is a weighted average: multiply each outcome by its probability and add. Risk uses the same weights on the squared distance from that expected value.',
+  formula: 'E(X) = Σ p × x      Variance = Σ p × (x − E)²      SD = √Variance',
+  trap: 'Probabilities must add up to 1. Do not divide the sum by the number of outcomes: the probabilities already do the averaging.',
+  sane: 'The expected value must lie between the lowest and highest outcome.',
+  rel: ['stats', 'portf2'],
+  in: [{ k: 'xs', l: 'Possible returns (type %, comma separated)', v: '8, 12, 20', kind: 'list' }, { k: 'ps', l: 'Their probabilities (decimals, comma separated)', v: '0.3, 0.5, 0.2', kind: 'list' }],
+  qg: R => { const o = [R.u(-10, 5, 0), R.u(6, 14, 0), R.u(15, 30, 0)]; const pr = R.pick([[0.2, 0.5, 0.3], [0.3, 0.4, 0.3], [0.25, 0.5, 0.25], [0.1, 0.6, 0.3], [0.3, 0.5, 0.2]]); return { xs: o.join(', '), ps: pr.join(', ') }; },
+  calc(v) {
+    const x = v.xs, p = v.ps; if (x.length !== p.length) bad(`You gave ${x.length} outcomes but ${p.length} probabilities.`); if (p.some(q => q < 0 || q > 1)) bad('Each probability must be between 0 and 1 (e.g. 0.3 for 30%).');
+    const tot = sum(p); if (abs(tot - 1) > 1e-6) bad(`Probabilities add up to ${f(tot, 4)}, not 1.`);
+    const E = sum(x.map((a, k) => a * p[k])), V = sum(x.map((a, k) => p[k] * (a - E) ** 2));
+    return {
+      out: [{ l: 'Expected value', v: E, u: '%', d: 3, main: 1 }, { l: 'Variance', v: V, d: 3 }, { l: 'Standard deviation', v: sqrt(V), u: '%', d: 3 }],
+      steps: [`E = ${x.map((a, k) => `${p[k]}×${a}`).join(' + ')} = ${f(E, 3)}`, `Variance = ${x.map((a, k) => `${p[k]}×(${a}−${f(E, 2)})²`).join(' + ')} = ${f(V, 3)}`, `SD = √${f(V, 3)} = ${f(sqrt(V), 3)}`],
+      charts: [{ type: 'bar', t: 'Chance of each outcome', bars: x.map((a, k) => ({ l: a + '%', v: p[k] * 100 })), d: 0, u: '%', xl: 'Return if it happens' }]
+    };
+  }
+});
+
+add({
+  id: 'corr', g: QM, t: 'Covariance and correlation', bb: 'Spread & risk',
+  idea: 'Covariance tells you whether two things tend to move together, but its size depends on the units. Correlation divides out each asset’s own spread, so it always lands between −1 (perfect opposites) and +1 (perfect together). It is the dial that decides how much diversification helps.',
+  formula: 'Correlation ρ = Cov(1,2) ÷ (σ₁ × σ₂)      Cov = ρ × σ₁ × σ₂',
+  trap: 'Put standard deviations in decimals (20% = 0.20) when the covariance is a decimal like 0.018. ρ must come out between −1 and +1.',
+  sane: 'If |ρ| is above 1, something is mis-entered. Covariance can never exceed σ₁ × σ₂.',
+  rel: ['portf2', 'beta', 'stats'],
+  in: [{ k: 's1', l: 'Standard deviation of asset 1', v: '20', u: '%', gen: [10, 30, 0] }, { k: 's2', l: 'Standard deviation of asset 2', v: '30', u: '%', gen: [10, 35, 0] }, { k: 'cov', l: 'Covariance (as a decimal, e.g. 0.018)', v: '0.018' }],
+  qg: R => { const s1 = R.u(10, 30, 0), s2 = R.u(10, 35, 0), rho = R.pick([-0.6, -0.3, 0.2, 0.3, 0.5, 0.6, 0.8]); return { s1: String(s1), s2: String(s2), cov: String(Math.round(rho * s1 * s2) / 10000) }; },
+  calc(v) {
+    const a = v.s1 / 100, b = v.s2 / 100; if (a <= 0 || b <= 0) bad('Standard deviations must be above 0.');
+    const rho = v.cov / (a * b); if (abs(rho) > 1.0000001) bad(`That gives a correlation of ${f(rho, 2)}, which is impossible. Covariance must be between −${f(a * b, 4)} and +${f(a * b, 4)}.`);
+    const R = rng(11), pts = []; for (let k = 0; k < 90; k++) { const u1 = R() || 1e-9, u2 = R(), z1 = sqrt(-2 * ln(u1)) * Math.cos(2 * Math.PI * u2), z2 = sqrt(-2 * ln(u1)) * Math.sin(2 * Math.PI * u2); pts.push([z1, rho * z1 + sqrt(Math.max(0, 1 - rho * rho)) * z2]); }
+    return {
+      out: [{ l: 'Correlation', v: rho, d: 3, main: 1 }, { l: 'R² (share of movement that is shared)', v: rho * rho * 100, u: '%', d: 1 }, { l: 'Direction', s: abs(rho) < 0.1 ? 'Almost unrelated' : (rho > 0 ? 'Move together' : 'Move in opposite directions') }],
+      steps: [`σ₁ × σ₂ = ${f(a, 4)} × ${f(b, 4)} = ${f(a * b, 5)}`, `ρ = ${f(v.cov, 5)} ÷ ${f(a * b, 5)} = ${f(rho, 3)}`],
+      keys: `${a} × ${b} =  then  ${v.cov}  ÷  (that answer)  =`,
+      charts: [{ type: 'scatter', t: `What a correlation of ${f(rho, 2)} looks like (90 simulated points, illustration only, not your data)`, pts, fit: [[-3, rho * -3], [3, rho * 3]], xl: 'Asset 1 (standardised)', yl: 'Asset 2' }]
+    };
+  }
+});
+
+add({
+  id: 'norm', g: QM, t: 'Normal distribution and z-scores', bb: 'Spread & risk',
+  idea: 'Many outcomes cluster around an average and thin out symmetrically, like a bell. A z-score says how many standard deviations a value sits from the average. Once you have z, the z-table gives the chance of landing below it. About 68% of outcomes sit within 1 SD, 95% within 2.',
+  formula: 'z = (x − mean) ÷ SD      P(X < x) = Φ(z) (from the table)',
+  trap: 'Below the mean z is negative. For “probability above x”, take 1 minus the table value.',
+  sane: 'The table value for z = 0 is 50%. A z of +1 gives about 84%, and −1 gives about 16%.',
+  rel: ['stats', 'ttest', 'prob'],
+  in: [{ k: 'x', l: 'The value you are testing (x)', v: '0', u: '%', gen: [-10, 5, 0] }, { k: 'mu', l: 'Average (mean)', v: '8', u: '%', gen: [4, 12, 0] }, { k: 'sd', l: 'Standard deviation', v: '12', u: '%', gen: [5, 20, 0] }],
+  calc(v) {
+    if (v.sd <= 0) bad('Standard deviation must be above 0.');
+    const z = (v.x - v.mu) / v.sd, p = normCdf(z), lo = v.mu - 4 * v.sd, hi = v.mu + 4 * v.sd;
+    return {
+      out: [{ l: 'z-score', v: z, d: 3, main: 1 }, { l: 'Chance the outcome is below x', v: p * 100, u: '%', d: 2 }, { l: 'Chance the outcome is above x', v: (1 - p) * 100, u: '%', d: 2 }],
+      steps: [`z = (${f(v.x, 2)} − ${f(v.mu, 2)}) ÷ ${f(v.sd, 2)} = ${f(z, 3)}`, `Φ(${f(z, 2)}) = ${f(p, 4)} from the z-table, so about ${f(p * 100, 1)}% below x`, `About 68% of outcomes fall between ${f(v.mu - v.sd, 1)} and ${f(v.mu + v.sd, 1)}; about 95% between ${f(v.mu - 2 * v.sd, 1)} and ${f(v.mu + 2 * v.sd, 1)}`],
+      charts: [{ type: 'line', t: 'The bell curve: shaded = chance of being below x', xl: 'Outcome', yl: 'Density', d: 3, noy: 1,
+        series: [{ n: 'Normal curve', p: grid(lo, hi, 120).map(t => [t, npdf(t, v.mu, v.sd)]) }], sh: [{ x0: lo, x1: Math.min(Math.max(v.x, lo), hi) }], marks: [{ x: Math.min(Math.max(v.x, lo), hi), y: npdf(v.x, v.mu, v.sd), l: `x = ${f(v.x, 1)}` }] }]
+    };
+  }
+});
+
+add({
+  id: 'ttest', g: QM, t: 'Hypothesis test and confidence interval (t)', bb: 'Spread & risk',
+  idea: 'You measured a sample and got an average that differs from the number you were testing (the “null”). The question: could that gap be luck? The t-statistic counts the gap in standard-error units. If it is beyond the critical value, luck is an unlikely explanation and you reject the null. The shaded tails are the “reject” zones.',
+  formula: 't = (x̄ − μ₀) ÷ (s ÷ √n)      df = n − 1      CI = x̄ ± t_crit × s/√n',
+  trap: 'The standard error divides s by √n, not by n. Use the TWO-tailed critical value unless the question says one-sided.',
+  sane: 'Bigger samples shrink the standard error, so the same gap becomes more convincing.',
+  rel: ['stats', 'norm'],
+  in: [{ k: 'xb', l: 'Sample average (x̄)', v: '10', gen: [8, 14, 0] }, { k: 'mu0', l: 'Value being tested (μ₀)', v: '8', gen: [6, 10, 0] }, { k: 's', l: 'Sample standard deviation (s)', v: '6', gen: [3, 9, 0] }, { k: 'n', l: 'Sample size (n)', v: '36', gen: [10, 100, 0] }, { k: 'a', l: 'Significance level (two-tailed)', v: '5', sel: [[10, '10%'], [5, '5%'], [1, '1%']] }],
+  calc(v) {
+    if (v.n < 2 || v.s <= 0) bad('Need n of at least 2 and s above 0.');
+    const se = v.s / sqrt(v.n), t = (v.xb - v.mu0) / se, df = Math.round(v.n) - 1, cr = tcrit(df, v.a), rej = abs(t) > cr, xm = Math.max(4.5, abs(t) + 1, cr + 1);
+    return {
+      out: [{ l: 't-statistic', v: t, d: 3, main: 1 }, { l: 'Critical value (from t-table)', v: cr, d: 3 }, { l: 'Decision', s: rej ? 'Reject the null (gap is significant)' : 'Fail to reject the null (gap could be chance)' }, { l: `${100 - v.a}% confidence interval`, s: `${f(v.xb - cr * se, 3)} to ${f(v.xb + cr * se, 3)}` }],
+      steps: [`Standard error = ${f(v.s, 3)} ÷ √${v.n} = ${f(se, 4)}`, `t = (${f(v.xb, 3)} − ${f(v.mu0, 3)}) ÷ ${f(se, 4)} = ${f(t, 3)}`, `df = ${df}, critical value at ${v.a}% two-tailed = ${f(cr, 3)}  (table value for the nearest df at or below ${df})`, `|t| = ${f(abs(t), 3)} is ${rej ? 'larger' : 'not larger'} than ${f(cr, 3)}, so ${rej ? 'reject' : 'fail to reject'}`, `CI = ${f(v.xb, 3)} ± ${f(cr, 3)} × ${f(se, 4)}`],
+      charts: [{ type: 'line', t: `t-distribution (df = ${df}): shaded = reject zones, dot = your t`, xl: 't value', yl: 'Density', d: 3, noy: 1,
+        series: [{ n: 't-distribution', p: grid(-xm, xm, 160).map(x => [x, tpdf(x, df)]) }], sh: [{ x0: -xm, x1: -cr }, { x0: cr, x1: xm }], marks: [{ x: t, y: tpdf(t, df), l: `t = ${f(t, 2)}` }] }]
+    };
+  }
+});
+
+/* ---------------- PORTFOLIO MANAGEMENT ---------------- */
+add({
+  id: 'portf2', g: PM, t: 'Two-asset portfolio: return and risk', bb: 'Spread & risk',
+  idea: 'The portfolio’s return is just the weighted average of the two returns. Its risk is NOT the weighted average of the risks, unless the assets move in perfect lockstep. The lower the correlation, the more the ups of one cancel the downs of the other, and the lower the portfolio risk. That gap is diversification.',
+  formula: 'E(Rp) = w₁R₁ + w₂R₂      σp² = w₁²σ₁² + w₂²σ₂² + 2 w₁ w₂ ρ σ₁ σ₂',
+  trap: 'Do not add the weights times the SDs and call it risk. The cross term 2w₁w₂ρσ₁σ₂ is the part that carries correlation. Take the square root at the end.',
+  sane: 'Portfolio risk never exceeds the weighted average of the risks (which happens only at ρ = +1).',
+  rel: ['corr', 'perf', 'prob'],
+  in: [{ k: 'w1', l: 'Weight in asset 1', v: '60', u: '%', gen: [20, 80, 0] }, { k: 'r1', l: 'Expected return, asset 1', v: '10', u: '%', gen: [6, 14, 0] }, { k: 'r2', l: 'Expected return, asset 2', v: '6', u: '%', gen: [3, 9, 0] }, { k: 's1', l: 'Standard deviation, asset 1', v: '20', u: '%', gen: [12, 30, 0] }, { k: 's2', l: 'Standard deviation, asset 2', v: '12', u: '%', gen: [5, 15, 0] }, { k: 'rho', l: 'Correlation (−1 to +1)', v: '0.3', gen: [-0.5, 0.8, 1] }],
+  calc(v) {
+    if (abs(v.rho) > 1) bad('Correlation must be between −1 and +1.');
+    const w = v.w1 / 100, w2 = 1 - w, E = w * v.r1 + w2 * v.r2, sd = (ww, rh) => sqrt(Math.max(0, ww * ww * v.s1 ** 2 + (1 - ww) ** 2 * v.s2 ** 2 + 2 * ww * (1 - ww) * rh * v.s1 * v.s2)), S = sd(w, v.rho), wav = w * v.s1 + w2 * v.s2, lo = Math.min(0, v.w1), hi = Math.max(100, v.w1);
+    return {
+      out: [{ l: 'Portfolio standard deviation', v: S, u: '%', d: 3, main: 1 }, { l: 'Portfolio expected return', v: E, u: '%', d: 3 }, { l: 'Weighted average of the two risks', v: wav, u: '%', d: 3 }, { l: 'Risk removed by diversifying', v: wav - S, u: ' points', d: 3 }],
+      steps: [`Weight in asset 2 = 100% − ${f(v.w1, 1)}% = ${f(w2 * 100, 1)}%`, `E(Rp) = ${f(w, 3)}×${v.r1} + ${f(w2, 3)}×${v.r2} = ${f(E, 3)}%`, `Variance = (${f(w, 3)}×${v.s1})² + (${f(w2, 3)}×${v.s2})² + 2×${f(w, 3)}×${f(w2, 3)}×${v.rho}×${v.s1}×${v.s2}`, `Variance = ${f(S * S, 3)}   so   SD = ${f(S, 3)}%`],
+      charts: [{ type: 'line', t: 'Portfolio risk as you shift weight between the two assets', xl: 'Weight in asset 1 (%)', yl: 'Portfolio SD (%)', d: 1,
+        series: [{ n: `Your correlation (ρ = ${f(v.rho, 2)})`, p: grid(lo, hi, 80).map(x => [x, sd(x / 100, v.rho)]) }, { n: 'ρ = +1 (no diversification)', p: grid(lo, hi, 80).map(x => [x, sd(x / 100, 1)]), ls: 1 }, { n: 'ρ = −1 (maximum diversification)', p: grid(lo, hi, 80).map(x => [x, sd(x / 100, -1)]), ls: 2 }],
+        marks: [{ x: v.w1, y: S, l: f(S, 1) + '%' }] }]
+    };
+  }
+});
+
+add({
+  id: 'capm', g: PM, t: 'CAPM: required return from beta', bb: 'Average & weigh',
+  idea: 'Investors want a safe return (the risk-free rate) plus extra pay for taking market risk. Beta measures how much of the market’s risk your asset carries, so the extra pay is beta times the market risk premium. The result is the return you should demand, and it sits on the Security Market Line.',
+  formula: 'E(R) = Rf + β × (E(Rm) − Rf)      (E(Rm) − Rf is the market risk premium)',
+  trap: 'The premium is market return MINUS the risk-free rate. If the question gives the premium directly, do not subtract Rf again.',
+  sane: 'A beta of 1 gives exactly the market return; above 1 gives more, below 1 less. Required return can never be below Rf when beta is positive.',
+  rel: ['beta', 'perf', 'wacc', 'ddm'],
+  in: [{ k: 'rf', l: 'Risk-free rate', v: '3', u: '%', gen: [2, 5, 1] }, { k: 'b', l: 'Beta', v: '1.2', gen: [0.5, 1.8, 1] }, { k: 'mrp', l: 'Market risk premium', v: '6', u: '%', gen: [4, 8, 1] }],
+  calc(v) {
+    const re = v.rf + v.b * v.mrp;
+    return {
+      out: [{ l: 'Required return', v: re, u: '%', d: 3, main: 1 }, { l: 'Risk premium for this asset', v: v.b * v.mrp, u: '%', d: 3 }],
+      steps: [`Premium for this asset = ${v.b} × ${v.mrp}% = ${f(v.b * v.mrp, 3)}%`, `Required return = ${v.rf}% + ${f(v.b * v.mrp, 3)}% = ${f(re, 3)}%`],
+      keys: `${v.b}  ×  ${v.mrp}  +  ${v.rf}  =`,
+      charts: [{ type: 'line', t: 'Security Market Line: more beta, more required return', xl: 'Beta', yl: 'Required return (%)', d: 1, series: [{ n: 'SML', p: grid(0, Math.max(2, v.b * 1.3), 20).map(b => [b, v.rf + b * v.mrp]) }], marks: [{ x: v.b, y: re, l: f(re, 2) + '%' }] }]
+    };
+  }
+});
+
+add({
+  id: 'beta', g: PM, t: 'Beta from correlation and volatility', bb: 'Spread & risk',
+  idea: 'Beta is how far a stock tends to move when the market moves 1%. It combines how closely the stock tracks the market (correlation) with how jumpy the stock is compared with the market (relative volatility).',
+  formula: 'β = Cov(stock, market) ÷ Var(market) = ρ × σ(stock) ÷ σ(market)',
+  trap: 'Divide by the market’s variance (σ squared) if you start from covariance, or by the market’s standard deviation if you start from correlation.',
+  sane: 'Beta has the same sign as the correlation. A stock with the market’s own volatility and ρ = 1 has beta 1.',
+  rel: ['capm', 'corr'],
+  in: [{ k: 'rho', l: 'Correlation of stock with market', v: '0.8', gen: [0.3, 0.95, 2] }, { k: 'ss', l: 'Stock standard deviation', v: '25', u: '%', gen: [15, 40, 0] }, { k: 'sm', l: 'Market standard deviation', v: '15', u: '%', gen: [10, 20, 0] }],
+  calc(v) {
+    if (v.sm <= 0 || abs(v.rho) > 1) bad('Market SD must be above 0 and correlation between −1 and +1.');
+    const b = v.rho * v.ss / v.sm;
+    return {
+      out: [{ l: 'Beta', v: b, d: 3, main: 1 }, { l: 'Covariance with the market', v: v.rho * v.ss * v.sm / 10000, d: 5 }],
+      steps: [`β = ${v.rho} × ${v.ss} ÷ ${v.sm} = ${f(b, 3)}`],
+      charts: [{ type: 'line', t: 'If the market moves by x%, the stock tends to move by β × x%', xl: 'Market move (%)', yl: 'Typical stock move (%)', d: 1, series: [{ n: `Stock (β = ${f(b, 2)})`, p: [[-10, -10 * b], [10, 10 * b]] }, { n: 'Market itself (β = 1)', p: [[-10, -10], [10, 10]], ls: 1 }] }]
+    };
+  }
+});
+
+add({
+  id: 'perf', g: PM, t: 'Performance: Sharpe, Treynor, Jensen, M²', bb: 'Ratios & parts',
+  idea: 'All four ask: did the manager earn enough for the risk taken? Sharpe and Treynor divide the extra return over the risk-free rate by risk (total risk or market risk). Jensen’s alpha is the return left over after CAPM says what the beta deserved. M² restates the portfolio at the market’s volatility so it compares in return points.',
+  formula: 'Sharpe = (Rp − Rf) ÷ σp      Treynor = (Rp − Rf) ÷ β      α = Rp − [Rf + β(Rm − Rf)]      M² = Rf + Sharpe × σm − Rm',
+  trap: 'Sharpe uses total risk (σ), Treynor uses beta. Use Sharpe for a whole portfolio, Treynor when it is one part of a diversified whole.',
+  sane: 'A positive alpha means the portfolio plots above the Security Market Line.',
+  rel: ['capm', 'portf2'],
+  in: [{ k: 'rp', l: 'Portfolio return', v: '12', u: '%', gen: [8, 16, 0] }, { k: 'rf', l: 'Risk-free rate', v: '3', u: '%', gen: [2, 4, 1] }, { k: 'sp', l: 'Portfolio standard deviation', v: '15', u: '%', gen: [10, 22, 0] }, { k: 'b', l: 'Portfolio beta', v: '1.1', gen: [0.7, 1.4, 1] }, { k: 'rm', l: 'Market return', v: '10', u: '%', gen: [8, 12, 0] }, { k: 'sm', l: 'Market standard deviation', v: '12', u: '%', gen: [10, 16, 0] }],
+  calc(v) {
+    const sh = (v.rp - v.rf) / v.sp, tr = (v.rp - v.rf) / v.b, al = v.rp - (v.rf + v.b * (v.rm - v.rf)), m2 = v.rf + sh * v.sm - v.rm;
+    return {
+      out: [{ l: 'Sharpe ratio', v: sh, d: 3, main: 1 }, { l: 'Treynor ratio (in % per unit of beta)', v: tr, d: 3 }, { l: 'Jensen’s alpha', v: al, u: '%', d: 3 }, { l: 'M² (vs the market)', v: m2, u: '%', d: 3 }],
+      steps: [`Sharpe = (${v.rp} − ${v.rf}) ÷ ${v.sp} = ${f(sh, 3)}`, `Treynor = (${v.rp} − ${v.rf}) ÷ ${v.b} = ${f(tr, 3)}`, `CAPM return = ${v.rf} + ${v.b} × (${v.rm} − ${v.rf}) = ${f(v.rf + v.b * (v.rm - v.rf), 3)}%`, `Alpha = ${v.rp} − ${f(v.rf + v.b * (v.rm - v.rf), 3)} = ${f(al, 3)}%`, `M² = ${v.rf} + ${f(sh, 3)} × ${v.sm} − ${v.rm} = ${f(m2, 3)}%`],
+      charts: [{ type: 'line', t: 'Above the Security Market Line means positive alpha', xl: 'Beta', yl: 'Return (%)', d: 1, series: [{ n: 'SML', p: grid(0, Math.max(2, v.b * 1.4), 20).map(b => [b, v.rf + b * (v.rm - v.rf)]) }], marks: [{ x: v.b, y: v.rp, l: 'Portfolio' }, { x: 1, y: v.rm, l: 'Market' }] }]
+    };
+  }
+});
+
+/* ---------------- CORPORATE ISSUERS ---------------- */
+add({
+  id: 'npv', g: CI, t: 'NPV, IRR and payback for a project', bb: 'Discount',
+  idea: 'NPV asks: after discounting every future cash flow back to today, is there anything left over once I subtract the cost? A positive NPV means the project earns more than the required rate and creates value. IRR is the discount rate at which NPV hits exactly zero; the chart shows NPV falling as the rate rises and crossing zero at the IRR.',
+  formula: 'NPV = −Cost + Σ CFₜ ÷ (1 + r)ᵗ      IRR: the r that makes NPV = 0',
+  trap: 'Discount first, then subtract the cost. Year-1 cash is divided by (1 + r)¹, year-2 by (1 + r)², and so on.',
+  sane: 'If NPV is positive, IRR must be above the required rate r. They always give the same accept/reject answer for one normal project.',
+  rel: ['pv', 'annuity', 'wacc'],
+  in: [{ k: 'cost', l: 'Cost today', v: '1000', gen: [500, 5000, 0] }, { k: 'cfs', l: 'Cash received in year 1, 2, 3… (comma separated)', v: '300, 400, 500, 600', kind: 'list', gen: R => { const n = R.i(2, 4), c = R.u(300, 1000, 0); return Array.from({ length: n }, (_, k) => Math.round(c * (1 + 0.1 * k))).join(', '); } }, { k: 'r', l: 'Required return (discount rate)', v: '10', u: '%', gen: [6, 14, 0] }],
+  calc(v) {
+    const cf = v.cfs; if (!cf.length) bad('Enter at least one cash flow.'); const r = v.r / 100, NPV = npvf(v.cost, cf, r), IR = irr(v.cost, cf);
+    const pb = (flows) => { let c = 0; for (let t = 0; t < flows.length; t++) { if (c + flows[t] >= v.cost) return t + (v.cost - c) / flows[t]; c += flows[t]; } return null; };
+    const p1 = pb(cf), p2 = pb(cf.map((c, t) => c / pw(1 + r, t + 1))), rmax = IR !== null ? Math.max(IR * 160, v.r * 1.5, 20) : Math.max(30, v.r * 2);
+    return {
+      out: [{ l: 'NPV', v: NPV, main: 1 }, { l: 'IRR', s: IR === null ? 'No IRR (no sign change)' : f(IR * 100, 2) + '%' }, { l: 'Decision', s: NPV > 0 ? 'Accept: NPV is positive' : 'Reject: NPV is not positive' }, { l: 'Payback (undiscounted)', s: p1 === null ? 'Never pays back' : f(p1, 2) + ' years' }, { l: 'Discounted payback', s: p2 === null ? 'Never pays back' : f(p2, 2) + ' years' }, { l: 'Profitability index (1 + NPV ÷ cost)', v: 1 + NPV / v.cost, d: 3 }],
+      steps: [...cf.map((c, t) => `Year ${t + 1}: ${f(c)} ÷ (1 + ${f(r, 4)})^${t + 1} = ${f(c / pw(1 + r, t + 1))}`), `Sum of present values = ${f(sum(cf.map((c, t) => c / pw(1 + r, t + 1))))}`, `NPV = ${f(sum(cf.map((c, t) => c / pw(1 + r, t + 1))))} − ${f(v.cost)} = ${f(NPV)}`],
+      keys: `(BA II Plus: CF → CF0 = −${v.cost}, enter each cash flow with C01, C02…, then NPV, I = ${v.r}, CPT. IRR key gives IRR.)`,
+      charts: [{ type: 'line', t: 'NPV profile: value of the project at different discount rates', xl: 'Discount rate (%)', yl: 'NPV', d: 0, series: [{ n: 'NPV', p: grid(0, rmax, 70).map(x => [x, npvf(v.cost, cf, x / 100)]) }], hl: [{ y: 0, l: 'NPV = 0' }],
+        marks: [{ x: v.r, y: NPV, l: 'Your rate' }].concat(IR !== null && IR * 100 <= rmax ? [{ x: IR * 100, y: 0, l: 'IRR ' + f(IR * 100, 1) + '%' }] : []) }]
+    };
+  }
+});
+
+add({
+  id: 'wacc', g: CI, t: 'WACC: the blended cost of funding', bb: 'Average & weigh',
+  idea: 'A company funds itself with debt and equity, each with its own cost. The WACC is the average of those costs, weighted by how much of the funding each supplies. Interest is tax-deductible, so debt’s cost is cut by (1 − tax). That is why more debt tends to lower WACC in this simple picture.',
+  formula: 'WACC = (E/V) × Re + (D/V) × Rd × (1 − t)      with V = E + D',
+  trap: 'Apply the tax shield only to debt, never to equity. Use market values for weights, and a percentage (not a rupee amount) for the cost.',
+  sane: 'WACC must lie between the after-tax cost of debt and the cost of equity.',
+  rel: ['capm', 'npv', 'ddm'],
+  in: [{ k: 'E', l: 'Value of equity', v: '600', gen: [200, 900, 0] }, { k: 'D', l: 'Value of debt', v: '400', gen: [100, 700, 0] }, { k: 're', l: 'Cost of equity', v: '11', u: '%', gen: [9, 15, 0] }, { k: 'rd', l: 'Cost of debt (before tax)', v: '6', u: '%', gen: [4, 9, 0] }, { k: 't', l: 'Tax rate', v: '25', u: '%', gen: [20, 35, 0] }],
+  calc(v) {
+    const V = v.E + v.D; if (V <= 0) bad('Equity plus debt must be above 0.'); const we = v.E / V, wd = v.D / V, rdt = v.rd * (1 - v.t / 100), W = we * v.re + wd * rdt;
+    return {
+      out: [{ l: 'WACC', v: W, u: '%', d: 3, main: 1 }, { l: 'Equity weight', v: we * 100, u: '%', d: 1 }, { l: 'Debt weight', v: wd * 100, u: '%', d: 1 }, { l: 'After-tax cost of debt', v: rdt, u: '%', d: 3 }],
+      steps: [`V = ${f(v.E, 0)} + ${f(v.D, 0)} = ${f(V, 0)}`, `Weights: equity ${f(we, 4)}, debt ${f(wd, 4)}`, `After-tax cost of debt = ${v.rd}% × (1 − ${v.t / 100}) = ${f(rdt, 3)}%`, `WACC = ${f(we, 4)} × ${v.re}% + ${f(wd, 4)} × ${f(rdt, 3)}% = ${f(W, 3)}%`],
+      keys: `${f(we, 4)} × ${v.re}  +  ${f(wd, 4)} × ${f(rdt, 3)}  =`,
+      charts: [{ type: 'bar', t: 'The blend sits between its two ingredients', bars: [{ l: 'Cost of equity', v: v.re }, { l: 'Debt after tax', v: rdt, c: 1 }, { l: 'WACC', v: W, c: 2 }], d: 2, u: '%' },
+        { type: 'line', t: 'WACC as debt’s share grows (costs held fixed, a simplification)', xl: 'Debt share of funding (%)', yl: 'WACC (%)', d: 2, series: [{ n: 'WACC', p: grid(0, 100, 20).map(x => [x, (1 - x / 100) * v.re + x / 100 * rdt]) }], marks: [{ x: wd * 100, y: W, l: f(W, 2) + '%' }] }]
+    };
+  }
+});
+
+add({
+  id: 'ccc', g: CI, t: 'Working capital: cash conversion cycle', bb: 'Ratios & parts',
+  idea: 'The cycle counts how many days cash is stuck: days to sell inventory, plus days to collect from customers, minus days you take to pay suppliers. A shorter cycle means the business needs less money tied up. Paying suppliers later shortens it.',
+  formula: 'DIO = Inventory ÷ COGS × 365      DSO = Receivables ÷ Revenue × 365      DPO = Payables ÷ COGS × 365      CCC = DIO + DSO − DPO',
+  trap: 'Inventory and payables use COGS (cost of goods sold) as the base; receivables use revenue. The payables days are SUBTRACTED.',
+  sane: 'If the days are given directly in a question, skip to the last step: CCC = DIO + DSO − DPO.',
+  rel: ['ratios'],
+  in: [{ k: 'rev', l: 'Revenue', v: '1000', gen: [800, 3000, 0] }, { k: 'cogs', l: 'Cost of goods sold', v: '700', gen: [400, 2000, 0] }, { k: 'inv', l: 'Inventory', v: '100', gen: [50, 300, 0] }, { k: 'ar', l: 'Receivables', v: '90', gen: [50, 250, 0] }, { k: 'ap', l: 'Payables', v: '60', gen: [30, 200, 0] }, { k: 'd', l: 'Days in the year', v: '365' }],
+  calc(v) {
+    if (v.rev <= 0 || v.cogs <= 0) bad('Revenue and COGS must be above 0.'); const dio = v.inv / v.cogs * v.d, dso = v.ar / v.rev * v.d, dpo = v.ap / v.cogs * v.d, cc = dio + dso - dpo;
+    return {
+      out: [{ l: 'Cash conversion cycle', v: cc, u: ' days', d: 1, main: 1 }, { l: 'Days inventory (DIO)', v: dio, u: ' days', d: 1 }, { l: 'Days receivables (DSO)', v: dso, u: ' days', d: 1 }, { l: 'Days payables (DPO)', v: dpo, u: ' days', d: 1 }],
+      steps: [`DIO = ${v.inv} ÷ ${v.cogs} × ${v.d} = ${f(dio, 1)}`, `DSO = ${v.ar} ÷ ${v.rev} × ${v.d} = ${f(dso, 1)}`, `DPO = ${v.ap} ÷ ${v.cogs} × ${v.d} = ${f(dpo, 1)}`, `CCC = ${f(dio, 1)} + ${f(dso, 1)} − ${f(dpo, 1)} = ${f(cc, 1)} days`],
+      charts: [{ type: 'bar', t: 'Days cash is tied up (payables days count against it)', bars: [{ l: 'Inventory days', v: dio }, { l: 'Receivable days', v: dso }, { l: 'Minus payable days', v: -dpo, c: 1 }, { l: 'Cycle', v: cc, c: 2 }], d: 1, u: '' }]
+    };
+  }
+});
+
+add({
+  id: 'lev', g: CI, t: 'Operating and financial leverage', bb: 'Ratios & parts',
+  idea: 'Fixed costs act like a lever. Once sales cover the fixed operating costs, each extra sale adds profit very quickly, but a fall in sales hurts just as fast. Fixed interest does the same one level down. Degree of leverage says how many percent profit moves for each 1% change in sales.',
+  formula: 'EBIT = Q(P − V) − F      DOL = Q(P − V) ÷ EBIT      DFL = EBIT ÷ (EBIT − Interest)      DTL = DOL × DFL',
+  trap: 'The top of DOL is contribution Q(P − V) (before fixed cost). Break-even quantity is F ÷ (P − V).',
+  sane: 'DOL and DFL are never below 1 above break-even. More fixed cost means a higher DOL.',
+  rel: ['ratios', 'dupont'],
+  qg: R => { const P = R.u(40, 100, 0), V = Math.round(P * R.u(0.4, 0.7, 2)), Q = R.u(800, 3000, 0), cm = Q * (P - V), F = Math.round(cm * 0.5 / 100) * 100, e = cm - F, I = Math.round(e * R.u(0.2, 0.5, 2) / 100) * 100; return { Q: String(Q), P: String(P), V: String(V), F: String(F), I: String(I) }; },
+  in: [{ k: 'Q', l: 'Units sold', v: '1000', gen: [800, 3000, 0] }, { k: 'P', l: 'Price per unit', v: '50', gen: [40, 100, 0] }, { k: 'V', l: 'Variable cost per unit', v: '30', gen: [20, 38, 0] }, { k: 'F', l: 'Fixed operating costs', v: '10000', gen: [5000, 20000, 0] }, { k: 'I', l: 'Interest expense', v: '5000', gen: [1000, 6000, 0] }],
+  calc(v) {
+    const cm = v.P - v.V; if (cm <= 0) bad('Price must be above variable cost.'); const con = v.Q * cm, ebit = con - v.F; if (ebit <= 0) bad(`EBIT is ${f(ebit, 0)}: sales are at or below break-even, so DOL is not meaningful.`); const ebt = ebit - v.I; if (ebt <= 0) bad('Profit after interest is not positive: DFL is not meaningful.');
+    const dol = con / ebit, dfl = ebit / ebt, be = v.F / cm;
+    return {
+      out: [{ l: 'Degree of operating leverage', v: dol, d: 3, main: 1 }, { l: 'Degree of financial leverage', v: dfl, d: 3 }, { l: 'Degree of total leverage', v: dol * dfl, d: 3 }, { l: 'Operating profit (EBIT)', v: ebit, d: 0 }, { l: 'Break-even units', v: be, d: 0 }],
+      steps: [`Contribution = ${v.Q} × (${v.P} − ${v.V}) = ${f(con, 0)}`, `EBIT = ${f(con, 0)} − ${f(v.F, 0)} = ${f(ebit, 0)}`, `DOL = ${f(con, 0)} ÷ ${f(ebit, 0)} = ${f(dol, 3)}`, `DFL = ${f(ebit, 0)} ÷ (${f(ebit, 0)} − ${f(v.I, 0)}) = ${f(dfl, 3)}`, `DTL = ${f(dol, 3)} × ${f(dfl, 3)} = ${f(dol * dfl, 3)}`, `So a 1% change in sales moves profit before tax by about ${f(dol * dfl, 2)}%`],
+      charts: [{ type: 'line', t: 'Profit as sales volume changes', xl: 'Units sold', yl: 'Profit', d: 0, series: [{ n: 'Operating profit (EBIT)', p: grid(0, v.Q * 2, 40).map(q => [q, q * cm - v.F]) }, { n: 'Profit after interest (EBT)', p: grid(0, v.Q * 2, 40).map(q => [q, q * cm - v.F - v.I]), ls: 1 }], hl: [{ y: 0, l: '0' }], marks: [{ x: v.Q, y: ebit, l: 'Now' }] }]
+    };
+  }
+});
+
+/* ---------------- FINANCIAL STATEMENT ANALYSIS ---------------- */
+add({
+  id: 'ratios', g: FS, t: 'Liquidity and solvency ratios', bb: 'Ratios & parts',
+  idea: 'These ratios ask: can the company pay its bills soon (liquidity) and can it carry its debt (solvency)? The current ratio counts all short-term assets. The quick ratio drops inventory (slow to turn into cash), and the cash ratio keeps only cash.',
+  formula: 'Current = CA ÷ CL      Quick = (Cash + Receivables) ÷ CL      Cash = Cash ÷ CL      D/E = Debt ÷ Equity      Interest cover = EBIT ÷ Interest',
+  trap: 'Quick ratio leaves OUT inventory. Always check which line items a question lists as “cash and equivalents” or “marketable securities”: they count.',
+  sane: 'Current ≥ quick ≥ cash ratio, always, because each strips out more.',
+  rel: ['ccc', 'dupont', 'lev'],
+  in: [{ k: 'cash', l: 'Cash', v: '30', gen: [10, 80, 0] }, { k: 'ar', l: 'Receivables', v: '50', gen: [20, 100, 0] }, { k: 'inv', l: 'Inventory', v: '70', gen: [20, 120, 0] }, { k: 'cl', l: 'Current liabilities', v: '100', gen: [60, 200, 0] }, { k: 'debt', l: 'Total debt', v: '300', gen: [100, 500, 0] }, { k: 'eq', l: 'Shareholders’ equity', v: '400', gen: [150, 600, 0] }, { k: 'ebit', l: 'Operating profit (EBIT)', v: '120', gen: [50, 200, 0] }, { k: 'int', l: 'Interest expense', v: '30', gen: [10, 50, 0] }],
+  calc(v) {
+    if (v.cl <= 0 || v.eq <= 0 || v.int <= 0) bad('Current liabilities, equity and interest must be above 0.'); const ca = v.cash + v.ar + v.inv, cur = ca / v.cl, q = (v.cash + v.ar) / v.cl, ch = v.cash / v.cl;
+    return {
+      out: [{ l: 'Quick ratio', v: q, d: 3, main: 1 }, { l: 'Current ratio', v: cur, d: 3 }, { l: 'Cash ratio', v: ch, d: 3 }, { l: 'Debt to equity', v: v.debt / v.eq, d: 3 }, { l: 'Interest coverage', v: v.ebit / v.int, d: 2, u: 'x' }],
+      steps: [`Current assets = ${v.cash} + ${v.ar} + ${v.inv} = ${ca}`, `Current ratio = ${ca} ÷ ${v.cl} = ${f(cur, 3)}`, `Quick ratio = (${v.cash} + ${v.ar}) ÷ ${v.cl} = ${f(q, 3)}`, `Cash ratio = ${v.cash} ÷ ${v.cl} = ${f(ch, 3)}`, `Debt to equity = ${v.debt} ÷ ${v.eq} = ${f(v.debt / v.eq, 3)}`, `Interest coverage = ${v.ebit} ÷ ${v.int} = ${f(v.ebit / v.int, 2)}x`],
+      charts: [{ type: 'bar', t: 'Liquidity ratios against 1.0 (current assets just cover current liabilities)', bars: [{ l: 'Current', v: cur }, { l: 'Quick', v: q, c: 1 }, { l: 'Cash', v: ch, c: 2 }], d: 2, u: '', hl: [{ y: 1, l: '1.0' }] }]
+    };
+  }
+});
+
+add({
+  id: 'dupont', g: FS, t: 'DuPont analysis: why is ROE what it is?', bb: 'Ratios & parts',
+  idea: 'Return on equity is not one thing. It is profit per rupee of sales (margin), times how hard assets work (turnover), times how much of the assets are funded by borrowing (leverage). Two firms with the same ROE can have very different stories. The chart isolates the leverage lever.',
+  formula: 'ROE = Net margin × Asset turnover × Equity multiplier = (NI ÷ Rev) × (Rev ÷ Assets) × (Assets ÷ Equity)',
+  trap: 'If the question hands you the three ratios, just multiply them. Do not recompute from statements. The five-step version also splits out tax and interest burden.',
+  sane: 'Multiplying the three ratios must reproduce NI ÷ Equity exactly.',
+  rel: ['ratios', 'lev'],
+  in: [{ k: 'ni', l: 'Net income', v: '80', gen: [30, 150, 0] }, { k: 'rev', l: 'Revenue', v: '1000', gen: [600, 2000, 0] }, { k: 'as', l: 'Total assets', v: '800', gen: [400, 1500, 0] }, { k: 'eq', l: 'Shareholders’ equity', v: '400', gen: [200, 800, 0] }],
+  calc(v) {
+    if (v.rev <= 0 || v.as <= 0 || v.eq <= 0) bad('Revenue, assets and equity must be above 0.'); const m = v.ni / v.rev, t = v.rev / v.as, e = v.as / v.eq, roe = m * t * e;
+    return {
+      out: [{ l: 'Return on equity', v: roe * 100, u: '%', d: 2, main: 1 }, { l: 'Net profit margin', v: m * 100, u: '%', d: 2 }, { l: 'Asset turnover', v: t, d: 3, u: 'x' }, { l: 'Equity multiplier (leverage)', v: e, d: 3, u: 'x' }],
+      steps: [`Margin = ${v.ni} ÷ ${v.rev} = ${f(m * 100, 2)}%`, `Turnover = ${v.rev} ÷ ${v.as} = ${f(t, 3)}`, `Equity multiplier = ${v.as} ÷ ${v.eq} = ${f(e, 3)}`, `ROE = ${f(m, 4)} × ${f(t, 4)} × ${f(e, 4)} = ${f(roe * 100, 2)}%   (check: ${v.ni} ÷ ${v.eq} = ${f(v.ni / v.eq * 100, 2)}%)`],
+      charts: [{ type: 'line', t: 'Same margin and turnover: how leverage lifts (and risks) ROE', xl: 'Equity multiplier', yl: 'ROE (%)', d: 1, series: [{ n: 'ROE', p: grid(1, Math.max(4, e * 1.5), 30).map(x => [x, m * t * x * 100]) }], marks: [{ x: e, y: roe * 100, l: f(roe * 100, 1) + '%' }] }]
+    };
+  }
+});
+
+add({
+  id: 'dupont5', g: FS, t: 'DuPont, five-step version', bb: 'Ratios & parts',
+  idea: 'The five-step version splits the net margin into three: how much profit survives tax, how much survives interest, and the operating margin. It shows whether ROE comes from the business itself, from low tax, or from leverage.',
+  formula: 'ROE = (NI ÷ EBT) × (EBT ÷ EBIT) × (EBIT ÷ Rev) × (Rev ÷ Assets) × (Assets ÷ Equity)',
+  trap: 'Tax burden is NI ÷ EBT (not the tax rate). Interest burden is EBT ÷ EBIT. Both are below 1 for a profitable, indebted firm.',
+  sane: 'The five numbers multiplied must equal NI ÷ Equity.',
+  rel: ['dupont'],
+  qg: R => { const ebit = R.u(100, 200, 0), ebt = Math.round(ebit * R.u(0.7, 0.95, 2)), ni = Math.round(ebt * R.u(0.65, 0.8, 2)), as = R.u(600, 1500, 0), rev = Math.round(as * R.u(0.8, 1.8, 2)); return { ni: String(ni), ebt: String(ebt), ebit: String(ebit), rev: String(rev), as: String(as), eq: String(Math.round(as * R.u(0.4, 0.7, 2))) }; },
+  in: [{ k: 'ni', l: 'Net income', v: '60', gen: [30, 120, 0] }, { k: 'ebt', l: 'Profit before tax (EBT)', v: '80', gen: [60, 160, 0] }, { k: 'ebit', l: 'Operating profit (EBIT)', v: '100', gen: [90, 200, 0] }, { k: 'rev', l: 'Revenue', v: '1000', gen: [800, 2000, 0] }, { k: 'as', l: 'Total assets', v: '800', gen: [500, 1500, 0] }, { k: 'eq', l: 'Shareholders’ equity', v: '400', gen: [250, 800, 0] }],
+  calc(v) {
+    if (v.ebt <= 0 || v.ebit <= 0 || v.rev <= 0 || v.as <= 0 || v.eq <= 0) bad('All lines must be above 0.'); const tb = v.ni / v.ebt, ib = v.ebt / v.ebit, om = v.ebit / v.rev, at = v.rev / v.as, lv = v.as / v.eq, roe = tb * ib * om * at * lv;
+    return {
+      out: [{ l: 'Return on equity', v: roe * 100, u: '%', main: 1 }, { l: 'Tax burden (NI ÷ EBT)', v: tb, d: 3 }, { l: 'Interest burden (EBT ÷ EBIT)', v: ib, d: 3 }, { l: 'Operating margin', v: om * 100, u: '%' }, { l: 'Asset turnover', v: at, d: 3, u: 'x' }, { l: 'Equity multiplier', v: lv, d: 3, u: 'x' }],
+      steps: [`${f(tb, 4)} × ${f(ib, 4)} × ${f(om, 4)} × ${f(at, 4)} × ${f(lv, 4)} = ${f(roe, 5)}`, `ROE = ${f(roe * 100, 2)}%   (check: ${v.ni} ÷ ${v.eq} = ${f(v.ni / v.eq * 100, 2)}%)`], charts: []
+    };
+  }
+});
+
+add({
+  id: 'inv', g: FS, t: 'Inventory: FIFO, LIFO and weighted average', bb: 'Average & weigh',
+  idea: 'When purchase prices change during the year, which units count as “sold” changes your profit. FIFO sells the oldest (cheapest, in rising prices) units first, LIFO the newest. With rising prices LIFO gives higher cost of goods sold and lower profit, FIFO the reverse. Weighted average sits between.',
+  formula: 'COGS + Ending inventory = Cost of goods available. FIFO: oldest cost first. LIFO: newest cost first. Weighted average = total cost ÷ total units.',
+  trap: 'The two always add to the same total. Work out COGS for the units sold, then ending inventory is the rest.',
+  sane: 'In rising prices: COGS(LIFO) > COGS(avg) > COGS(FIFO), and ending inventory is the opposite order.',
+  rel: ['depr'],
+  qg: R => { const u = [R.u(50, 200, 0), R.u(50, 200, 0), R.u(50, 200, 0)], c0 = R.u(8, 12, 0), c1 = c0 + R.u(1, 3, 0), c2 = c1 + R.u(1, 3, 0), tot = u[0] + u[1] + u[2]; return { u0: String(u[0]), c0: String(c0), u1: String(u[1]), c1: String(c1), u2: String(u[2]), c2: String(c2), sold: String(Math.round(tot * R.u(0.4, 0.8, 2))) }; },
+  in: [{ k: 'u0', l: 'Opening units', v: '100', gen: [50, 200, 0] }, { k: 'c0', l: 'Opening cost per unit', v: '10', gen: [8, 12, 0] }, { k: 'u1', l: 'Purchase 1, units', v: '100', gen: [50, 200, 0] }, { k: 'c1', l: 'Purchase 1, cost per unit', v: '12', gen: [11, 15, 0] }, { k: 'u2', l: 'Purchase 2, units', v: '100', gen: [50, 200, 0] }, { k: 'c2', l: 'Purchase 2, cost per unit', v: '14', gen: [13, 18, 0] }, { k: 'sold', l: 'Units sold', v: '150', gen: [100, 250, 0] }],
+  calc(v) {
+    const lots = [[v.u0, v.c0], [v.u1, v.c1], [v.u2, v.c2]], U = sum(lots.map(l => l[0])), T = sum(lots.map(l => l[0] * l[1])); if (v.sold > U) bad(`You cannot sell ${v.sold} units when only ${U} are available.`);
+    const take = (order) => { let n = v.sold, c = 0; order.forEach(l => { const q = Math.min(n, l[0]); c += q * l[1]; n -= q; }); return c; };
+    const fifo = take(lots), lifo = take([...lots].reverse()), avg = v.sold * T / U;
+    return {
+      out: [{ l: 'COGS under FIFO', v: fifo, d: 0, main: 1 }, { l: 'COGS under LIFO', v: lifo, d: 0 }, { l: 'COGS under weighted average', v: avg, d: 1 }, { l: 'Ending inventory FIFO / LIFO / average', s: `${f(T - fifo, 0)} / ${f(T - lifo, 0)} / ${f(T - avg, 0)}` }],
+      steps: [`Units available = ${U}, total cost available = ${f(T, 0)}`, `FIFO COGS = oldest ${v.sold} units = ${f(fifo, 0)}`, `LIFO COGS = newest ${v.sold} units = ${f(lifo, 0)}`, `Average cost = ${f(T, 0)} ÷ ${U} = ${f(T / U, 3)} per unit, COGS = ${v.sold} × ${f(T / U, 3)} = ${f(avg, 1)}`],
+      charts: [{ type: 'bar', t: 'Cost of goods sold by method (higher COGS = lower profit)', bars: [{ l: 'FIFO', v: fifo }, { l: 'Average', v: avg, c: 1 }, { l: 'LIFO', v: lifo, c: 2 }], d: 0, u: '' }, { type: 'bar', t: 'Ending inventory on the balance sheet', bars: [{ l: 'FIFO', v: T - fifo }, { l: 'Average', v: T - avg, c: 1 }, { l: 'LIFO', v: T - lifo, c: 2 }], d: 0, u: '' }]
+    };
+  }
+});
+
+add({
+  id: 'depr', g: FS, t: 'Depreciation: straight-line vs double-declining', bb: 'Compound',
+  idea: 'Depreciation spreads an asset’s cost over its life. Straight-line charges the same amount each year. Double-declining balance takes a big bite early (twice the straight-line rate on the remaining book value) and shrinks, but never takes the asset below its salvage value.',
+  formula: 'Straight-line = (Cost − Salvage) ÷ Life      DDB expense = (2 ÷ Life) × Beginning book value',
+  trap: 'DDB uses the book value at the start of the year and ignores salvage in the rate, but you must stop once book value reaches salvage.',
+  sane: 'Total depreciation over the life equals cost − salvage under both methods.',
+  rel: ['inv'],
+  in: [{ k: 'cost', l: 'Cost of the asset', v: '100000', gen: [50000, 300000, 0] }, { k: 'sal', l: 'Salvage value', v: '10000', gen: [0, 30000, 0] }, { k: 'life', l: 'Useful life', v: '5', u: 'years', gen: [3, 10, 0] }],
+  calc(v) {
+    const L = Math.round(v.life); if (L < 1 || v.sal >= v.cost) bad('Life must be at least 1 and salvage below cost.');
+    const sl = (v.cost - v.sal) / L, ddb = []; let bv = v.cost; const bvDDB = [[0, v.cost]], bvSL = [[0, v.cost]];
+    for (let y = 1; y <= L; y++) { let d = 2 / L * bv; d = Math.min(d, Math.max(0, bv - v.sal)); ddb.push(d); bv -= d; bvDDB.push([y, bv]); bvSL.push([y, v.cost - sl * y]); }
+    return {
+      out: [{ l: 'Straight-line expense per year', v: sl, d: 0, main: 1 }, { l: 'DDB expense in year 1', v: ddb[0], d: 0 }, { l: 'DDB rate', v: 200 / L, u: '%', d: 1 }],
+      steps: [`Straight-line = (${f(v.cost, 0)} − ${f(v.sal, 0)}) ÷ ${L} = ${f(sl, 0)} each year`, ...ddb.map((d, y) => `DDB year ${y + 1}: ${f(bvDDB[y][1], 0)} × ${f(200 / L, 1)}%${d < 2 / L * bvDDB[y][1] - 0.5 ? ' (capped at salvage)' : ''} = ${f(d, 0)}`)],
+      charts: [{ type: 'line', t: 'Depreciation expense each year', xl: 'Year', yl: 'Expense', d: 0, series: [{ n: 'Straight-line', p: ddb.map((_, y) => [y + 1, sl]) }, { n: 'Double-declining', p: ddb.map((d, y) => [y + 1, d]), ls: 1 }] },
+        { type: 'line', t: 'Book value of the asset', xl: 'Year', yl: 'Book value', d: 0, series: [{ n: 'Straight-line', p: bvSL }, { n: 'Double-declining', p: bvDDB, ls: 1 }] }]
+    };
+  }
+});
+
+/* ---------------- EQUITY ---------------- */
+add({
+  id: 'ddm', g: EQ, t: 'Dividend discount model and justified P/E', bb: 'Discount',
+  idea: 'A share is worth the present value of the dividends it will pay. If dividends grow forever at a steady rate, that is the growing perpetuity from earlier: next year’s dividend ÷ (required return − growth). Divide by earnings and you get the justified P/E: what multiple the fundamentals support.',
+  formula: 'V₀ = D₁ ÷ (r − g)      Justified forward P/E = payout ÷ (r − g)      Trailing P/E = payout × (1 + g) ÷ (r − g)',
+  trap: 'The formula needs NEXT year’s dividend D₁. If you are given today’s dividend D₀, first multiply by (1 + g).',
+  sane: 'r must exceed g. A small change in (r − g) swings the value a lot, as the chart shows.',
+  rel: ['perp', 'capm', 'sg'],
+  in: [{ k: 'd1', l: 'Dividend expected next year (D₁)', v: '2', gen: [1, 5, 1] }, { k: 'r', l: 'Required return', v: '9', u: '%', gen: [8, 13, 0] }, { k: 'g', l: 'Dividend growth rate', v: '4', u: '%', gen: [2, 6, 0] }, { k: 'e1', l: 'Earnings per share next year (E₁)', v: '4', gen: [2, 10, 1] }],
+  calc(v) {
+    if (v.r <= v.g) bad('Required return must be greater than growth.'); const V = v.d1 / ((v.r - v.g) / 100), po = v.d1 / v.e1, pe = po / ((v.r - v.g) / 100);
+    return {
+      out: [{ l: 'Value of the share', v: V, main: 1 }, { l: 'Payout ratio (D₁ ÷ E₁)', v: po * 100, u: '%', d: 1 }, { l: 'Justified forward P/E', v: pe, d: 2, u: 'x' }, { l: 'Justified trailing P/E', v: pe * (1 + v.g / 100), d: 2, u: 'x' }],
+      steps: [`V = ${f(v.d1)} ÷ (${v.r}% − ${v.g}%) = ${f(v.d1)} ÷ ${f((v.r - v.g) / 100, 4)} = ${f(V)}`, `Payout = ${v.d1} ÷ ${v.e1} = ${f(po * 100, 1)}%`, `Forward P/E = ${f(po, 3)} ÷ ${f((v.r - v.g) / 100, 4)} = ${f(pe, 2)}`],
+      keys: `${v.d1}  ÷  (${f(v.r / 100, 4)} − ${f(v.g / 100, 4)})  =`,
+      charts: [{ type: 'line', t: 'Share value as the growth assumption rises toward the required return', xl: 'Growth rate (%)', yl: 'Value', d: 0, series: [{ n: 'Value', p: grid(0, v.r - 0.5, 60).map(g => [g, v.d1 / ((v.r - g) / 100)]) }], marks: [{ x: v.g, y: V, l: f(V, 1) }], ymax: V * 3 }]
+    };
+  }
+});
+
+add({
+  id: 'ev', g: EQ, t: 'Enterprise value and valuation multiples', bb: 'Ratios & parts',
+  idea: 'Enterprise value is the price of buying the whole business: the market value of its shares plus its debt, minus the cash you would get along with it. Multiples such as EV/EBITDA and P/E scale that price by what the business earns so companies of different sizes can be compared.',
+  formula: 'EV = Market cap + Debt − Cash      EV/EBITDA = EV ÷ EBITDA      P/E = Price ÷ EPS',
+  trap: 'Cash is SUBTRACTED (you effectively get it back), debt is ADDED. EV pairs with pre-interest measures like EBITDA, P/E pairs with per-share earnings.',
+  sane: 'EV is below market cap only when cash exceeds debt.',
+  rel: ['ddm', 'ratios'],
+  in: [{ k: 'mc', l: 'Market capitalisation', v: '500', gen: [200, 2000, 0] }, { k: 'debt', l: 'Total debt', v: '200', gen: [50, 800, 0] }, { k: 'cash', l: 'Cash', v: '50', gen: [10, 300, 0] }, { k: 'ebitda', l: 'EBITDA', v: '100', gen: [50, 300, 0] }, { k: 'px', l: 'Share price', v: '25', gen: [10, 200, 0] }, { k: 'eps', l: 'Earnings per share', v: '2.5', gen: [1, 12, 1] }],
+  calc(v) {
+    if (v.ebitda <= 0 || v.eps <= 0) bad('EBITDA and EPS must be above 0.'); const EV = v.mc + v.debt - v.cash;
+    return {
+      out: [{ l: 'Enterprise value', v: EV, d: 0, main: 1 }, { l: 'EV / EBITDA', v: EV / v.ebitda, d: 2, u: 'x' }, { l: 'P/E', v: v.px / v.eps, d: 2, u: 'x' }],
+      steps: [`EV = ${f(v.mc, 0)} + ${f(v.debt, 0)} − ${f(v.cash, 0)} = ${f(EV, 0)}`, `EV/EBITDA = ${f(EV, 0)} ÷ ${f(v.ebitda, 0)} = ${f(EV / v.ebitda, 2)}x`, `P/E = ${v.px} ÷ ${v.eps} = ${f(v.px / v.eps, 2)}x`],
+      charts: [{ type: 'bar', t: 'Building the price of the whole business', bars: [{ l: 'Market cap', v: v.mc }, { l: '+ Debt', v: v.debt, c: 1 }, { l: '− Cash', v: -v.cash, c: 3 }, { l: '= EV', v: EV, c: 2 }], d: 0, u: '' }]
+    };
+  }
+});
+
+add({
+  id: 'sg', g: EQ, t: 'Sustainable growth rate', bb: 'Compound',
+  idea: 'A company can only grow by plowing profit back in (without new borrowing or share issues). So its natural growth rate is how profitable its equity is, times the share of profit it keeps.',
+  formula: 'g = ROE × retention ratio = ROE × (1 − payout ratio)',
+  trap: 'Retention is 1 minus payout. A 40% payout means 60% retained.',
+  sane: 'Growth can never exceed ROE (that would need retention above 100%).',
+  rel: ['ddm', 'dupont'],
+  in: [{ k: 'roe', l: 'Return on equity', v: '15', u: '%', gen: [8, 25, 0] }, { k: 'po', l: 'Payout ratio', v: '40', u: '%', gen: [10, 80, 0] }],
+  calc(v) {
+    const b = 1 - v.po / 100, g = v.roe * b;
+    return {
+      out: [{ l: 'Sustainable growth rate', v: g, u: '%', d: 2, main: 1 }, { l: 'Retention ratio', v: b * 100, u: '%', d: 1 }],
+      steps: [`Retention = 1 − ${v.po}% = ${f(b * 100, 1)}%`, `g = ${v.roe}% × ${f(b, 3)} = ${f(g, 2)}%`],
+      charts: [{ type: 'line', t: 'Growth as the company pays out more or less of its profit', xl: 'Payout ratio (%)', yl: 'Sustainable growth (%)', d: 1, series: [{ n: 'g', p: grid(0, 100, 20).map(p => [p, v.roe * (1 - p / 100)]) }], marks: [{ x: v.po, y: g, l: f(g, 1) + '%' }] }]
+    };
+  }
+});
+
+/* ---------------- FIXED INCOME ---------------- */
+add({
+  id: 'bond', g: FI, t: 'Bond price from the yield', bb: 'Discount',
+  idea: 'A bond is a package of promised cash flows: coupons along the way and the face value at the end. Its price is those flows discounted at the market yield. If the market yield is above the coupon rate, you pay less than face value (a discount); if below, more (a premium). As maturity nears, the price is pulled to face value.',
+  formula: 'Price = Σ Coupon ÷ (1 + y/m)ᵏ + Face ÷ (1 + y/m)^N      (N = years × m, y = annual yield)',
+  trap: 'For semiannual bonds halve the coupon and the yield and double the years. Prices and yields move in opposite directions.',
+  sane: 'Coupon < yield ⇒ price < face. Coupon = yield ⇒ price = face. Coupon > yield ⇒ price > face.',
+  rel: ['ytm', 'dur', 'pv'],
+  in: [{ k: 'face', l: 'Face (par) value', v: '100', gen: [100, 1000, 0] }, { k: 'cpn', l: 'Coupon rate per year', v: '5', u: '%', gen: [3, 8, 1] }, { k: 'y', l: 'Market yield per year', v: '6', u: '%', gen: [3, 9, 1] }, { k: 'yrs', l: 'Years to maturity', v: '10', u: 'years', gen: [2, 15, 0] }, { k: 'm', l: 'Coupons per year', v: '2', sel: [[1, 'Once a year'], [2, 'Twice a year'], [4, 'Quarterly']] }],
+  calc(v) {
+    const N = Math.round(v.yrs * v.m); if (N < 1) bad('Years to maturity must be at least one coupon period.');
+    const P = bondPrice(v.face, v.cpn, v.y, v.yrs, v.m), c = v.face * v.cpn / 100 / v.m, i = v.y / 100 / v.m;
+    const pvc = abs(i) < 1e-12 ? c * N : c * (1 - pw(1 + i, -N)) / i, pvf = v.face / pw(1 + i, N), lo = Math.max(0.05, v.y - Math.min(v.y - 0.05, 5)), hi = v.y + 5, ts = [];
+    for (let t = v.yrs; t >= -1e-9; t -= 1 / v.m) ts.push(t);
+    return {
+      out: [{ l: 'Bond price', v: P, main: 1 }, { l: 'Trading at', s: abs(P - v.face) < 0.005 ? 'Par' : P > v.face ? 'A premium (price above face)' : 'A discount (price below face)' }, { l: 'Current yield (annual coupon ÷ price)', v: v.face * v.cpn / 100 / P * 100, u: '%', d: 3 }],
+      steps: [`Coupon each period = ${v.face} × ${v.cpn}% ÷ ${v.m} = ${f(c, 4)}`, `Yield per period = ${v.y}% ÷ ${v.m} = ${f(i * 100, 4)}%, periods N = ${N}`, `PV of coupons = ${f(c, 4)} × [1 − (1+${f(i, 5)})^−${N}] ÷ ${f(i, 5)} = ${f(pvc, 4)}`, `PV of face = ${v.face} ÷ (1+${f(i, 5)})^${N} = ${f(pvf, 4)}`, `Price = ${f(pvc, 4)} + ${f(pvf, 4)} = ${f(P, 4)}`],
+      keys: `(BA II Plus: N=${N}, I/Y=${f(v.y / v.m, 4)}, PMT=${f(c, 4)}, FV=${v.face}, CPT PV, answer shows as negative)`,
+      charts: [{ type: 'line', t: 'Price vs yield: a curve, not a line (it bends in your favour)', xl: 'Market yield (%)', yl: 'Price', d: 1, series: [{ n: 'Price', p: grid(lo, hi, 60).map(y => [y, bondPrice(v.face, v.cpn, y, v.yrs, v.m)]) }], marks: [{ x: v.y, y: P, l: f(P, 2) }], hl: [{ y: v.face, l: 'face' }] },
+        { type: 'line', t: 'Pull to par: price as the bond ages (yield unchanged)', xl: 'Years left to maturity', yl: 'Price', d: 1, series: [{ n: 'Price', p: ts.map(t => [t, bondPrice(v.face, v.cpn, v.y, Math.max(t, 0), v.m)]) }], hl: [{ y: v.face, l: 'face' }], rev: 1 }]
+    };
+  }
+});
+
+add({
+  id: 'ytm', g: FI, t: 'Yield to maturity from the price', bb: 'Discount',
+  idea: 'Yield to maturity is the bond’s own internal rate of return: the single discount rate that makes the promised cash flows worth exactly today’s price. You cannot rearrange the formula for it, so calculators solve it by trial and error. A quick estimate is the average annual gain spread over the average price.',
+  formula: 'Find y such that Price = Σ CF ÷ (1 + y/m)ᵏ      Estimate ≈ [C + (F − P) ÷ n] ÷ [(F + P) ÷ 2]',
+  trap: 'Semiannual: the solver returns a yield per half-year. Double it for the annual (bond-equivalent) yield.',
+  sane: 'Price below face ⇒ yield above the coupon rate. Price above face ⇒ yield below.',
+  rel: ['bond'],
+  in: [{ k: 'P', l: 'Price today', v: '96', gen: [85, 115, 1] }, { k: 'face', l: 'Face value', v: '100' }, { k: 'cpn', l: 'Coupon rate per year', v: '6', u: '%', gen: [3, 8, 1] }, { k: 'yrs', l: 'Years to maturity', v: '5', u: 'years', gen: [2, 10, 0] }, { k: 'm', l: 'Coupons per year', v: '2', sel: [[1, 'Once a year'], [2, 'Twice a year']] }],
+  calc(v) {
+    let lo = 0, hi = 100; const g = y => bondPrice(v.face, v.cpn, y, v.yrs, v.m) - v.P; if (!(g(lo) > 0 && g(hi) < 0)) bad('No sensible yield fits that price.');
+    for (let k = 0; k < 100; k++) { const mid = (lo + hi) / 2; if (g(mid) > 0) lo = mid; else hi = mid; } const y = (lo + hi) / 2, cy = v.face * v.cpn / 100 / v.P * 100, est = (v.face * v.cpn / 100 + (v.face - v.P) / v.yrs) / ((v.face + v.P) / 2) * 100;
+    return {
+      out: [{ l: 'Yield to maturity (annual)', v: y, u: '%', d: 3, main: 1 }, { l: 'Current yield', v: cy, u: '%', d: 3 }, { l: 'Quick estimate formula', v: est, u: '%', d: 3 }],
+      steps: [`Try yields until the price formula gives ${f(v.P)}`, `At y = ${f(y, 3)}% the bond is worth ${f(bondPrice(v.face, v.cpn, y, v.yrs, v.m), 4)}`, `Current yield = ${f(v.face * v.cpn / 100, 2)} ÷ ${v.P} = ${f(cy, 3)}% (ignores the gain/loss to face)`],
+      keys: `(BA II Plus: N=${f(v.yrs * v.m, 0)}, PV=−${v.P}, PMT=${f(v.face * v.cpn / 100 / v.m, 3)}, FV=${v.face}, CPT I/Y, then × ${v.m})`,
+      charts: [{ type: 'line', t: 'Your price pins down the yield on the price-yield curve', xl: 'Yield (%)', yl: 'Price', d: 1, series: [{ n: 'Price-yield curve', p: grid(Math.max(0.2, y - 5), y + 5, 60).map(x => [x, bondPrice(v.face, v.cpn, x, v.yrs, v.m)]) }], marks: [{ x: y, y: v.P, l: `YTM ${f(y, 2)}%` }] }]
+    };
+  }
+});
+
+add({
+  id: 'dur', g: FI, t: 'Duration and convexity: how bond prices react', bb: 'Spread & risk',
+  idea: 'Duration is a bond’s sensitivity to yield changes: modified duration of 6 means about −6% price for +1% yield. It is a straight-line estimate, but the real price-yield curve bends. Convexity corrects for the bend: it helps you when yields fall and cushions when they rise. The chart shows the straight line against the real curve.',
+  formula: '%ΔP ≈ −ModDur × Δy + ½ × Convexity × (Δy)²      ModDur = MacDur ÷ (1 + y/m)',
+  trap: 'Δy must be in decimals (50 bp = 0.005) when you multiply. The convexity term is positive whichever way yields move.',
+  sane: 'Duration alone underestimates the new price in both directions. Adding convexity gets much closer.',
+  rel: ['bond', 'ytm'],
+  in: [{ k: 'cpn', l: 'Coupon rate per year', v: '5', u: '%', gen: [3, 8, 1] }, { k: 'y', l: 'Current yield', v: '6', u: '%', gen: [3, 9, 1] }, { k: 'yrs', l: 'Years to maturity', v: '10', u: 'years', gen: [3, 20, 0] }, { k: 'm', l: 'Coupons per year', v: '2', sel: [[1, 'Once a year'], [2, 'Twice a year']] }, { k: 'dy', l: 'Yield change', v: '50', u: 'basis points', gen: [-150, 150, 0] }],
+  calc(v) {
+    const N = Math.round(v.yrs * v.m); if (N < 1) bad('Years too small.'); const B = bondRisk(100, v.cpn, v.y, v.yrs, v.m), d = v.dy / 10000, est1 = -B.mod * d * 100, est2 = (-B.mod * d + 0.5 * B.cx * d * d) * 100, P2 = bondPrice(100, v.cpn, v.y + v.dy / 100, v.yrs, v.m), act = (P2 / B.P - 1) * 100;
+    const curve = f2 => grid(-300, 300, 60).filter(b => v.y + b / 100 > 0.05).map(b => [b, f2(b / 10000)]);
+    return {
+      out: [{ l: 'Actual price change', v: act, u: '%', d: 3, main: 1 }, { l: 'Modified duration', v: B.mod, d: 3 }, { l: 'Convexity', v: B.cx, d: 2 }, { l: 'Estimate: duration only', v: est1, u: '%', d: 3 }, { l: 'Estimate: duration + convexity', v: est2, u: '%', d: 3 }],
+      steps: [`Price now = ${f(B.P, 4)}`, `Macaulay duration = ${f(B.mac, 3)} years`, `Modified duration = ${f(B.mac, 3)} ÷ (1 + ${f(v.y / 100 / v.m, 4)}) = ${f(B.mod, 3)}`, `Duration only: −${f(B.mod, 3)} × ${f(d, 4)} = ${f(est1, 3)}%`, `Plus convexity: ½ × ${f(B.cx, 2)} × ${f(d, 4)}² = ${f(0.5 * B.cx * d * d * 100, 3)}%  →  total ${f(est2, 3)}%`, `Exact: new price ${f(P2, 4)}, change ${f(act, 3)}%`],
+      charts: [{ type: 'line', t: 'Price change for different yield moves: the real curve bends above the duration line', xl: 'Yield change (basis points)', yl: 'Price change (%)', d: 1,
+        series: [{ n: 'Actual', p: curve(x => (bondPrice(100, v.cpn, v.y + x * 100, v.yrs, v.m) / B.P - 1) * 100) }, { n: 'Duration only (straight line)', p: curve(x => -B.mod * x * 100), ls: 1 }, { n: 'Duration + convexity', p: curve(x => (-B.mod * x + 0.5 * B.cx * x * x) * 100), ls: 2 }], marks: [{ x: v.dy, y: act, l: f(act, 2) + '%' }] }]
+    };
+  }
+});
+
+add({
+  id: 'fwd', g: FI, t: 'Forward rates from spot rates', bb: 'Compound',
+  idea: 'Lending for 2 years at the 2-year rate should be equal to lending for 1 year and then re-lending for another year at a rate fixed today. That locked-in future rate is the forward rate. It is the extra growth in the long investment that the short one did not already cover.',
+  formula: '(1 + S_B)^B = (1 + S_A)^A × (1 + F)^(B − A)      F = [(1 + S_B)^B ÷ (1 + S_A)^A]^(1/(B − A)) − 1',
+  trap: 'Compound each spot rate for its OWN number of years before dividing, then take the root for the length of the forward period.',
+  sane: 'If the spot curve slopes upward, the forward rate is above the longer spot rate.',
+  rel: ['bond', 'ear'],
+  in: [{ k: 'A', l: 'Shorter horizon (years)', v: '1', gen: [1, 3, 0] }, { k: 'sa', l: 'Spot rate for that horizon', v: '3', u: '%', gen: [2, 5, 1] }, { k: 'B', l: 'Longer horizon (years)', v: '2', gen: [4, 6, 0] }, { k: 'sb', l: 'Spot rate for that horizon', v: '4', u: '%', gen: [3, 6, 1] }],
+  calc(v) {
+    if (v.B <= v.A) bad('The longer horizon must be longer than the shorter one.'); const a = pw(1 + v.sa / 100, v.A), b = pw(1 + v.sb / 100, v.B), F = pw(b / a, 1 / (v.B - v.A)) - 1;
+    return {
+      out: [{ l: `Forward rate (${f(v.B - v.A, 0)} year(s), starting in ${v.A})`, v: F * 100, u: '%', d: 3, main: 1 }],
+      steps: [`Short leg grows by (1 + ${v.sa / 100})^${v.A} = ${f(a, 6)}`, `Long leg grows by (1 + ${v.sb / 100})^${v.B} = ${f(b, 6)}`, `Extra growth needed = ${f(b, 6)} ÷ ${f(a, 6)} = ${f(b / a, 6)}`, `Forward = ${f(b / a, 6)}^(1/${v.B - v.A}) − 1 = ${f(F * 100, 3)}%`],
+      charts: [{ type: 'bar', t: 'The forward rate is the gap the spot rates imply', bars: [{ l: `${v.A}-yr spot`, v: v.sa }, { l: `${v.B}-yr spot`, v: v.sb, c: 1 }, { l: 'Forward', v: F * 100, c: 2 }], d: 2, u: '%' }]
+    };
+  }
+});
+
+/* ---------------- DERIVATIVES ---------------- */
+add({
+  id: 'opt', g: DV, t: 'Option payoff and profit', bb: 'Ratios & parts',
+  idea: 'An option pays off only on one side of the strike. A call pays when the price ends above it, a put when below. Profit is payoff minus the premium paid (the buyer) or plus the premium received (the seller). The seller’s picture is the mirror image of the buyer’s.',
+  formula: 'Call payoff = max(S − K, 0)      Put payoff = max(K − S, 0)      Buyer profit = payoff − premium      Seller profit = premium − payoff',
+  trap: 'Premium is not part of the payoff. Subtract it afterwards. For a seller, the sign flips: they collect the premium and pay the payoff.',
+  sane: 'The buyer’s worst loss is the premium. The seller’s best gain is the premium.',
+  rel: ['pcp', 'fwdp'],
+  in: [{ k: 'ty', l: 'Option type', v: 'call', sel: [['call', 'Call'], ['put', 'Put']], gen: 'pick' }, { k: 'po', l: 'Your position', v: 'long', sel: [['long', 'Buyer (long)'], ['short', 'Seller (short)']], gen: 'pick' }, { k: 'K', l: 'Strike price (K)', v: '50', gen: [30, 100, 0] }, { k: 'prem', l: 'Premium', v: '4', gen: [1, 8, 0] }, { k: 'S', l: 'Price of the underlying at expiry', v: '58', gen: [20, 120, 0] }],
+  calc(v) {
+    const call = v.ty === 'call', lg = v.po === 'long', pay = S => call ? Math.max(S - v.K, 0) : Math.max(v.K - S, 0), prof = S => lg ? pay(S) - v.prem : v.prem - pay(S), be = call ? v.K + v.prem : v.K - v.prem, lo = Math.max(0, Math.min(v.K * 0.5, v.S * 0.9)), hi = Math.max(v.K * 1.5, v.S * 1.1);
+    let mx, mn; if (lg) { mn = 'Loss limited to ' + f(v.prem); mx = call ? 'Unlimited' : f(v.K - v.prem); } else { mx = 'Gain limited to ' + f(v.prem); mn = call ? 'Unlimited loss' : f(v.prem - v.K) + ' (worst case)'; }
+    return {
+      out: [{ l: 'Your profit or loss', v: prof(v.S), d: 2, main: 1 }, { l: 'Payoff on the option at expiry', v: pay(v.S) * (lg ? 1 : -1), d: 2 }, { l: 'Break-even price', v: be }, { l: 'Best case', s: mx }, { l: 'Worst case', s: mn }],
+      steps: [`Payoff to the option holder = ${call ? `max(${v.S} − ${v.K}, 0)` : `max(${v.K} − ${v.S}, 0)`} = ${f(pay(v.S))}`, lg ? `Buyer profit = ${f(pay(v.S))} − ${v.prem} = ${f(prof(v.S))}` : `Seller profit = ${v.prem} − ${f(pay(v.S))} = ${f(prof(v.S))}`, `Break-even = ${call ? `${v.K} + ${v.prem}` : `${v.K} − ${v.prem}`} = ${f(be)}`],
+      charts: [{ type: 'line', t: `Profit at expiry: ${lg ? 'long' : 'short'} ${v.ty}`, xl: 'Price of the underlying at expiry', yl: 'Profit', d: 1, series: [{ n: 'Profit', p: [...grid(lo, hi, 120).map(S => [S, prof(S)]), [v.K, prof(v.K)]].sort((a, b) => a[0] - b[0]) }], hl: [{ y: 0, l: '0' }], vl: [{ x: v.K, l: 'strike' }], marks: [{ x: v.S, y: prof(v.S), l: f(prof(v.S), 1) }] }]
+    };
+  }
+});
+
+add({
+  id: 'fwdp', g: DV, t: 'Forward price: cost of carry', bb: 'Compound',
+  idea: 'Instead of buying an asset now, you could agree to buy it later. The fair forward price is what it would cost to buy now and hold: the spot price grown by the interest you give up, minus any income (like dividends) you would have collected meanwhile. If the forward were different, someone could lock in a free profit.',
+  formula: 'F₀ = S₀ × (1 + r)^T − FV(income)      equivalently F₀ = (S₀ − PV(income)) × (1 + r)^T',
+  trap: 'Income received lowers the forward price. Time must be in years. Use compounding, not simple interest, unless the question says otherwise.',
+  sane: 'With no income and a positive rate, the forward is above spot.',
+  rel: ['opt', 'pcp', 'fx'],
+  in: [{ k: 'S', l: 'Spot price today', v: '100', gen: [50, 300, 0] }, { k: 'r', l: 'Risk-free rate per year', v: '5', u: '%', gen: [3, 8, 1] }, { k: 'T', l: 'Time to forward expiry', v: '0.5', u: 'years', gen: [0.25, 2, 2] }, { k: 'inc', l: 'Income paid on the asset (e.g. a dividend)', v: '2', gen: [0, 5, 0] }, { k: 'ti', l: 'When that income is paid', v: '0.25', u: 'years from now', gen: [0.1, 0.2, 2] }],
+  calc(v) {
+    if (v.ti > v.T) bad('The income must be paid before the forward expires.'); const r = v.r / 100, fin = v.S * (pw(1 + r, v.T) - 1), fvInc = v.inc * pw(1 + r, v.T - v.ti), F = v.S + fin - fvInc;
+    return {
+      out: [{ l: 'Forward price', v: F, main: 1 }, { l: 'Forward without any income', v: v.S * pw(1 + r, v.T) }],
+      steps: [`Spot grown at ${v.r}% for ${v.T} yr = ${f(v.S, 2)} × ${f(pw(1 + r, v.T), 6)} = ${f(v.S * pw(1 + r, v.T), 4)}`, `Income of ${v.inc} paid at ${v.ti} yr, grown to expiry = ${f(fvInc, 4)}`, `F₀ = ${f(v.S * pw(1 + r, v.T), 4)} − ${f(fvInc, 4)} = ${f(F, 4)}`],
+      charts: [{ type: 'bar', t: 'From spot to forward price', bars: [{ l: 'Spot', v: v.S }, { l: '+ Financing cost', v: fin, c: 1 }, { l: '− Income', v: -fvInc, c: 3 }, { l: '= Forward', v: F, c: 2 }], d: 2, u: '' }]
+    };
+  }
+});
+
+add({
+  id: 'pcp', g: DV, t: 'Put-call parity', bb: 'Discount',
+  idea: 'Two portfolios that pay exactly the same thing at expiry must cost the same today. A call plus a bond that grows to the strike pays max(S, K) at expiry, and so does a put plus the share. Because the payoffs match, the prices must match. This lets you find a put’s price from a call’s.',
+  formula: 'c + K ÷ (1 + r)^T = p + S₀      so      p = c + K ÷ (1 + r)^T − S₀',
+  trap: 'Discount only the strike, not the stock or the option prices. Put goes with the share on the right-hand side.',
+  sane: 'The chart’s two lines must lie exactly on top of each other: that is parity.',
+  rel: ['opt', 'fwdp', 'pv'],
+  qg: R => { const S = R.u(40, 100, 0), K = S + R.pick([-5, 0, 5, 10]), r = R.pick([3, 4, 5, 6]), T = R.pick([0.5, 1]), p = R.u(2, 10, 1); let c = Math.round((p + S - K / Math.pow(1 + r / 100, T)) * 100) / 100; if (c < 0.5) c = 0.5 + Math.abs(c); return { S: String(S), K: String(K), r: String(r), T: String(T), c: String(c) }; },
+  in: [{ k: 'S', l: 'Share price today', v: '40', gen: [30, 120, 0] }, { k: 'K', l: 'Strike price', v: '40', gen: [30, 120, 0] }, { k: 'r', l: 'Risk-free rate per year', v: '5', u: '%', gen: [2, 7, 1] }, { k: 'T', l: 'Time to expiry', v: '1', u: 'years', gen: [0.25, 1, 2] }, { k: 'c', l: 'Call price', v: '5', gen: [2, 15, 1] }],
+  calc(v) {
+    const pvK = v.K / pw(1 + v.r / 100, v.T), p = v.c + pvK - v.S, lo = v.K * 0.4, hi = v.K * 1.6;
+    return {
+      out: [{ l: 'Put price implied by parity', v: p, main: 1 }, { l: 'Present value of the strike', v: pvK }],
+      steps: [`PV of strike = ${v.K} ÷ (1 + ${v.r / 100})^${v.T} = ${f(pvK, 4)}`, `Put = ${v.c} + ${f(pvK, 4)} − ${v.S} = ${f(p, 4)}`, p < 0 ? 'A negative put price means those inputs are not consistent: the market would offer a free profit.' : 'Both portfolios cost the same today, so their payoffs match.'],
+      charts: [{ type: 'line', t: 'Payoff at expiry: call + bond versus put + share (same line twice)', xl: 'Share price at expiry', yl: 'Payoff', d: 0, series: [{ n: 'Call + bond worth K at expiry', p: grid(lo, hi, 40).map(S => [S, Math.max(S - v.K, 0) + v.K]) }, { n: 'Put + share', p: grid(lo, hi, 40).map(S => [S, Math.max(v.K - S, 0) + S]), ls: 1 }] }]
+    };
+  }
+});
+
+/* ---------------- ECONOMICS ---------------- */
+add({
+  id: 'elast', g: EC, t: 'Price elasticity of demand and revenue', bb: 'Ratios & parts',
+  idea: 'Elasticity says how strongly buyers react to a price change. If the quantity falls by a bigger percent than the price rose, demand is elastic (more than 1) and raising the price shrinks revenue. If quantity falls by less, it is inelastic and revenue goes up.',
+  formula: 'Elasticity = |%ΔQ ÷ %ΔP|      Revenue after = (1 + %ΔP) × (1 + %ΔQ) × Revenue before',
+  trap: 'Compare the sizes of the two percentage moves, ignoring signs. Elastic means above 1 (not “above 0”).',
+  sane: 'Price up and elasticity above 1 ⇒ revenue down. Price up and elasticity below 1 ⇒ revenue up.',
+  rel: [],
+  in: [{ k: 'dq', l: 'Change in quantity demanded', v: '-20', u: '%', gen: [-40, -5, 0] }, { k: 'dp', l: 'Change in price', v: '10', u: '%', gen: [5, 25, 0] }],
+  calc(v) {
+    if (v.dp === 0) bad('The price change cannot be 0%.'); const e = abs(v.dq / v.dp), rv = (1 + v.dp / 100) * (1 + v.dq / 100) - 1;
+    return {
+      out: [{ l: 'Price elasticity (absolute)', v: e, d: 3, main: 1 }, { l: 'Demand is', s: abs(e - 1) < 1e-9 ? 'Unit elastic' : e > 1 ? 'Elastic (above 1)' : 'Inelastic (below 1)' }, { l: 'Change in total revenue', v: rv * 100, u: '%', d: 2 }],
+      steps: [`Elasticity = |${v.dq}% ÷ ${v.dp}%| = ${f(e, 3)}`, `Revenue factor = (1 + ${v.dp / 100}) × (1 + ${v.dq / 100}) = ${f((1 + v.dp / 100) * (1 + v.dq / 100), 4)}`, `Revenue changes by ${f(rv * 100, 2)}%`],
+      charts: [{ type: 'bar', t: 'Revenue before and after (before = 100)', bars: [{ l: 'Before', v: 100 }, { l: 'After', v: 100 * (1 + rv), c: rv >= 0 ? 2 : 1 }], d: 1, u: '' }]
+    };
+  }
+});
+
+add({
+  id: 'fx', g: EC, t: 'Currency forward rate (covered interest parity)', bb: 'Compound',
+  idea: 'Exchange-rate forwards are set so that nobody can earn a free profit by borrowing in one currency and lending in the other. The currency with the higher interest rate must be cheaper in the forward market, which cancels out its interest advantage.',
+  formula: 'F = S × [(1 + r_price) ÷ (1 + r_base)]^T      (quoted as price-currency per 1 base-currency)',
+  trap: 'The quote “A/B” means how many A per 1 B. B is the base, A is the price currency. Put the price currency’s rate on top.',
+  sane: 'If the price currency has the higher interest rate, the base currency trades at a forward premium (F above S).',
+  rel: ['fwdp', 'fisher'],
+  in: [{ k: 'S', l: 'Spot rate (price currency per 1 base currency)', v: '83', gen: [50, 150, 1] }, { k: 'rp', l: 'Interest rate, price currency', v: '6.5', u: '%', gen: [3, 9, 1] }, { k: 'rb', l: 'Interest rate, base currency', v: '4.5', u: '%', gen: [1, 6, 1] }, { k: 'T', l: 'Forward period', v: '1', u: 'years', gen: [0.5, 2, 1] }],
+  calc(v) {
+    const F = v.S * pw((1 + v.rp / 100) / (1 + v.rb / 100), v.T), mx = Math.max(2, v.T * 1.5);
+    return {
+      out: [{ l: 'Forward rate', v: F, d: 4, main: 1 }, { l: 'Forward premium (+) / discount (−) of the base currency', v: (F / v.S - 1) * 100, u: '%', d: 3 }],
+      steps: [`Interest ratio = (1 + ${v.rp / 100}) ÷ (1 + ${v.rb / 100}) = ${f((1 + v.rp / 100) / (1 + v.rb / 100), 6)}`, `Over ${v.T} yr: ${f(pw((1 + v.rp / 100) / (1 + v.rb / 100), v.T), 6)}`, `F = ${v.S} × ${f(pw((1 + v.rp / 100) / (1 + v.rb / 100), v.T), 6)} = ${f(F, 4)}`],
+      charts: [{ type: 'line', t: 'Forward rate for longer and shorter periods', xl: 'Years forward', yl: 'Forward rate', d: 2, series: [{ n: 'Forward', p: grid(0, mx, 30).map(t => [t, v.S * pw((1 + v.rp / 100) / (1 + v.rb / 100), t)]) }], marks: [{ x: v.T, y: F, l: f(F, 2) }] }]
+    };
+  }
+});
+
+add({
+  id: 'fisher', g: EC, t: 'Real vs nominal interest rate', bb: 'Compound',
+  idea: 'Nominal rates are what the bank pays. Real rates are what you gain in purchasing power after inflation eats into it. The approximation (subtract) is fine for small numbers, but the exact way is to divide the growth factors.',
+  formula: 'Real ≈ Nominal − Inflation      Exact: (1 + Real) = (1 + Nominal) ÷ (1 + Inflation)',
+  trap: 'The exact answer is slightly different from the subtraction. Use the exact one when the question asks for it or when rates are large.',
+  sane: 'Real is lower than nominal whenever inflation is positive.',
+  rel: ['ear', 'fx'],
+  in: [{ k: 'n', l: 'Nominal rate', v: '8', u: '%', gen: [4, 12, 1] }, { k: 'i', l: 'Inflation rate', v: '5', u: '%', gen: [1, 7, 1] }],
+  calc(v) {
+    const ex2 = ((1 + v.n / 100) / (1 + v.i / 100) - 1) * 100, ap = v.n - v.i;
+    return {
+      out: [{ l: 'Real rate (exact)', v: ex2, u: '%', d: 3, main: 1 }, { l: 'Real rate (approximation)', v: ap, u: '%', d: 3 }],
+      steps: [`Approx = ${v.n}% − ${v.i}% = ${f(ap, 3)}%`, `Exact = ${f(1 + v.n / 100, 4)} ÷ ${f(1 + v.i / 100, 4)} − 1 = ${f(ex2, 3)}%`],
+      charts: [{ type: 'bar', t: 'What you are paid vs what you really gain', bars: [{ l: 'Nominal', v: v.n }, { l: 'Inflation', v: v.i, c: 1 }, { l: 'Real (exact)', v: ex2, c: 2 }], d: 2, u: '%' }]
+    };
+  }
+});
+
+/* ---------------- ALTERNATIVE INVESTMENTS ---------------- */
+add({
+  id: 'hf', g: AI, t: 'Hedge fund fees: what you actually keep', bb: 'Ratios & parts',
+  idea: 'Funds usually charge a management fee on assets plus an incentive fee on profits. The order matters: if the incentive is calculated after the management fee, it applies to a smaller profit. A hurdle means the manager only earns incentive on returns above a threshold.',
+  formula: 'Net profit = Gross profit − Management fee − Incentive fee      Incentive = rate × (profit − hurdle)   (or × profit for a soft hurdle)',
+  trap: 'Read what the incentive is calculated on: profit before or after the management fee. A hard hurdle takes the fee only on the excess, a soft hurdle on all profit once cleared.',
+  sane: 'Net return must be below gross return. If the fund loses, there is no incentive fee.',
+  rel: [],
+  in: [{ k: 'st', l: 'Money invested at the start', v: '100', gen: [100, 1000, 0] }, { k: 'g', l: 'Gross return before fees', v: '12', u: '%', gen: [5, 25, 0] }, { k: 'mf', l: 'Management fee (on starting assets)', v: '2', u: '%', gen: [1, 2, 1] }, { k: 'ic', l: 'Incentive fee', v: '20', u: '%', gen: [10, 20, 0] }, { k: 'h', l: 'Hurdle rate', v: '0', u: '%', gen: [0, 6, 0] }, { k: 'ht', l: 'Hurdle type', v: 'hard', sel: [['hard', 'Hard (fee only on the excess)'], ['soft', 'Soft (fee on all profit once cleared)']] }, { k: 'bs', l: 'Incentive is calculated on', v: 'net', sel: [['net', 'Profit after the management fee'], ['gross', 'Profit before the management fee']] }],
+  calc(v) {
+    const G = v.st * v.g / 100, M = v.st * v.mf / 100, H = v.st * v.h / 100, base = v.bs === 'net' ? G - M : G; let I = 0; if (base > H) I = v.ic / 100 * (v.ht === 'hard' ? base - H : base);
+    const N = G - M - I;
+    return {
+      out: [{ l: 'Net return to the investor', v: N / v.st * 100, u: '%', d: 3, main: 1 }, { l: 'Management fee', v: M }, { l: 'Incentive fee', v: I }, { l: 'Total fees', v: M + I }],
+      steps: [`Gross profit = ${v.st} × ${v.g}% = ${f(G)}`, `Management fee = ${v.st} × ${v.mf}% = ${f(M)}`, `Incentive base = ${v.bs === 'net' ? `${f(G)} − ${f(M)}` : f(G)} = ${f(base)}${H > 0 ? `, hurdle = ${f(H)}` : ''}`, `Incentive = ${v.ic}% × ${f(base > H ? (v.ht === 'hard' ? base - H : base) : 0)} = ${f(I)}`, `Net profit = ${f(G)} − ${f(M)} − ${f(I)} = ${f(N)}  →  ${f(N / v.st * 100, 3)}%`],
+      charts: [{ type: 'bar', t: 'From gross profit to what you keep', bars: [{ l: 'Gross profit', v: G }, { l: 'Mgmt fee', v: -M, c: 1 }, { l: 'Incentive fee', v: -I, c: 3 }, { l: 'Net profit', v: N, c: 2 }], d: 2, u: '' }]
+    };
+  }
+});
+
+add({
+  id: 'cap', g: AI, t: 'Real estate: cap rate and income value', bb: 'Discount',
+  idea: 'The cap rate is a property’s yearly operating income as a share of its price. It works like a yield. Flip it round and the value is the income divided by the cap rate: the same “income ÷ rate” logic as a perpetuity.',
+  formula: 'Cap rate = NOI ÷ Value      Value = NOI ÷ Cap rate',
+  trap: 'NOI is before financing costs and depreciation. A higher cap rate means a lower value for the same income.',
+  sane: 'Value moves the opposite way to the cap rate.',
+  rel: ['perp'],
+  in: [{ k: 'noi', l: 'Net operating income per year (NOI)', v: '100000', gen: [50000, 500000, 0] }, { k: 'cap', l: 'Cap rate', v: '6.5', u: '%', gen: [4, 10, 1] }],
+  calc(v) {
+    if (v.cap <= 0) bad('Cap rate must be above 0%.'); const V = v.noi / (v.cap / 100);
+    return {
+      out: [{ l: 'Property value', v: V, d: 0, main: 1 }], steps: [`Value = ${f(v.noi, 0)} ÷ ${f(v.cap / 100, 4)} = ${f(V, 0)}`],
+      charts: [{ type: 'line', t: 'Same income, different cap rates', xl: 'Cap rate (%)', yl: 'Value', d: 0, series: [{ n: 'Value', p: grid(Math.max(0.5, v.cap * 0.4), v.cap * 2, 40).map(c => [c, v.noi / (c / 100)]) }], marks: [{ x: v.cap, y: V, l: f(V, 0) }] }]
+    };
+  }
+});
+
+G.CALCS = C;
+G.QM_UTIL = { f, nums, rng, normCdf, tcrit, bondPrice, bondRisk, irr, npvf };
+if (typeof module !== 'undefined') module.exports = { CALCS: C, UTIL: G.QM_UTIL };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script><script>/* Shared by the page and the tests: parsing inputs, generating quiz values. */
+(function (G) {
+'use strict';
+const nums = s => String(s).split(/[,;\s]+/).filter(Boolean).map(Number);
+function defaults(c) { const o = {}; c.in.forEach(i => o[i.k] = i.v); return o; }
+function parseVals(c, raw) {
+  const v = {};
+  for (const i of c.in) {
+    const s = raw[i.k];
+    if (i.sel) { const o = i.sel.find(o => String(o[0]) === String(s)); if (!o) throw new Error('Pick an option for "' + i.l + '".'); v[i.k] = o[0]; }
+    else if (i.kind === 'list') { const a = nums(s); if (!a.length || a.some(x => !Number.isFinite(x))) throw new Error('Type numbers separated by commas for "' + i.l + '".'); v[i.k] = a; }
+    else { const t = String(s).replace(/[,%\s]/g, ''); const n = Number(t); if (t === '' || !Number.isFinite(n)) throw new Error('Type a number for "' + i.l + '".'); v[i.k] = n; }
+  }
+  return v;
+}
+function mkR(rand) {
+  const R = {};
+  R.u = (a, b, d) => { const x = a + (b - a) * rand(); const p = Math.pow(10, d || 0); return Math.round(x * p) / p; };
+  R.i = (a, b) => Math.floor(a + (b - a + 1) * rand());
+  R.pick = arr => arr[Math.floor(rand() * arr.length)];
+  return R;
+}
+function genVals(c, R) {
+  const o = defaults(c), g = c.qg ? c.qg(R) : {};
+  for (const i of c.in) {
+    if (g[i.k] !== undefined) { o[i.k] = String(g[i.k]); continue; }
+    if (i.gen === 'pick') o[i.k] = String(R.pick(i.sel)[0]);
+    else if (Array.isArray(i.gen)) o[i.k] = String(R.u(i.gen[0], i.gen[1], i.gen[2]));
+    else if (typeof i.gen === 'function') o[i.k] = i.gen(R);
+  }
+  return o;
+}
+G.QE = { defaults, parseVals, genVals, mkR, nums };
+if (typeof module !== 'undefined') module.exports = G.QE;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script><script>/* Which concept is built on which (prerequisites), and one full learning order. */
+(function (G) {
+'use strict';
+const PRE = {
+  fv: [], pv: ['fv'], ear: ['fv'], annuity: ['pv'], perp: ['pv'], loan: ['annuity'], ret: ['fv'], geo: ['ret'],
+  stats: [], prob: ['stats'], corr: ['stats'], norm: ['stats'], ttest: ['norm', 'stats'],
+  portf2: ['prob', 'corr'], beta: ['corr'], capm: ['beta'], perf: ['capm', 'stats'],
+  npv: ['pv'], wacc: ['capm', 'npv'], ratios: [], ccc: ['ratios'], lev: ['ratios'], dupont: ['ratios'], dupont5: ['dupont'], inv: [], depr: [],
+  sg: ['dupont'], ddm: ['perp', 'capm', 'sg'], ev: ['ratios'],
+  bond: ['pv', 'annuity'], ytm: ['bond'], dur: ['bond'], fwd: ['ear'],
+  opt: [], fwdp: ['fv'], pcp: ['pv', 'opt'], elast: [], fx: ['fwdp'], fisher: ['ear'], hf: [], cap: ['perp']
+};
+const PATH = ['fv', 'pv', 'ear', 'annuity', 'perp', 'loan', 'ret', 'geo', 'npv', 'bond', 'ytm', 'stats', 'prob', 'corr', 'norm', 'ttest', 'portf2', 'beta', 'capm', 'perf', 'wacc', 'ratios', 'dupont', 'dupont5', 'lev', 'ccc', 'sg', 'ddm', 'ev', 'dur', 'fwd', 'fisher', 'fwdp', 'fx', 'opt', 'pcp', 'cap', 'inv', 'depr', 'elast', 'hf'];
+const LEADS = {}; Object.keys(PRE).forEach(k => LEADS[k] = []); Object.keys(PRE).forEach(k => PRE[k].forEach(p => LEADS[p].push(k)));
+const LV = {}; const lvl = id => LV[id] !== undefined ? LV[id] : (LV[id] = PRE[id].length ? 1 + Math.max(...PRE[id].map(lvl)) : 0);
+Object.keys(PRE).forEach(lvl);
+G.QLINKS = { PRE, PATH, LEADS, LV };
+if (typeof module !== 'undefined') module.exports = G.QLINKS;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script><script>(function () {
+'use strict';
+const C = window.CALCS, E = window.QE, U = window.QM_UTIL, f = U.f;
+const GROUPS = ['Quantitative Methods', 'Portfolio Management', 'Corporate Issuers', 'Financial Statement Analysis', 'Equity Investments', 'Fixed Income', 'Derivatives', 'Economics', 'Alternative Investments'];
+const BB = [
+  ['Compound', 'Multiply forward', 'Money grows by (1 + r) every period. Interest earns interest.'],
+  ['Discount', 'Divide back', 'The value today of money you get later: divide by the same growth factor.'],
+  ['Average & weigh', 'Add up value × weight', 'Expected values, blended costs, weighted averages.'],
+  ['Spread & risk', 'How far, and how together', 'Variance, correlation, normal curve, beta, duration: how much things wander and move together.'],
+  ['Ratios & parts', 'Split a result into pieces', 'Break a number into the parts that make it, and test each part.']
+];
+const { PRE, PATH, LEADS, LV } = window.QLINKS;
+const KEY = 'cfa-quant-v1';
+let S = { done: {}, q: {}, vals: {} };
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
+const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const by = id => C.find(c => c.id === id);
+const R = E.mkR(Math.random);
+const NUM = {}, CNT = {}; C.forEach(c => { const gi = GROUPS.indexOf(c.g) + 1; CNT[gi] = (CNT[gi] || 0) + 1; NUM[c.id] = gi + '.' + CNT[gi]; });
+const gi = c => GROUPS.indexOf(c.g) + 1, num = c => NUM[c.id];
+C.sort((a, b) => gi(a) - gi(b) || parseFloat(NUM[a.id].split('.')[1]) - parseFloat(NUM[b.id].split('.')[1]));
+const short = c => c.t.split(':')[0].split(' (')[0];
+let cur = null, charts = [];
+const CHEV = '<svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg>';
+const BACKI = '<svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10l8 8"/></svg>';
+const SEARCHI = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6.8" cy="6.8" r="4.8"/><path d="M10.5 10.5L14 14"/></svg>';
+const isWide = () => window.matchMedia('(min-width:900px)').matches;
+
+/* ---------- list rows ---------- */
+function calcRow(c, withSub) {
+  const st = S.q[c.id], on = cur && cur.id === c.id && isWide();
+  return `<a class="r hasic ${on ? 'on' : ''}" href="#${c.id}"><span class="ic s${gi(c)}">${num(c)}</span><span class="rt tx0"><span class="tt">${esc(short(c))}</span>${withSub === false ? '' : `<span class="ss">${esc(c.bb)}${st ? ' · quiz ' + st[0] + '/' + st[1] : ''}</span>`}</span>${S.done[c.id] ? '<span class="ck">✓</span>' : ''}${CHEV}</a>`;
+}
+function navBar(left, title, right) { return `<div class="nb">${left || '<span></span>'}<span class="nt">${esc(title || '')}</span>${right || '<span></span>'}</div>`; }
+const backBtn = label => `<button class="back" data-back>${BACKI}<span>${esc(label)}</span></button>`;
+function bindScroll(host) { const nb = host.querySelector('.nb'); if (!nb) return; const h = () => nb.classList.toggle('on', host.scrollTop > 36); host.onscroll = h; h(); }
+
+/* ---------- root (sidebar) ---------- */
+function buildSide(filter) {
+  const q = (filter || '').toLowerCase().trim(), nd = Object.keys(S.done).filter(k => S.done[k]).length;
+  let h = `${navBar('', 'Quant Lab')}<div class="inner"><h1 class="lt">Quant Lab</h1><div class="srch">${SEARCHI}<input id="q" type="search" placeholder="Search formulas" aria-label="Search" value="${esc(filter || '')}"></div>`;
+  if (!q) {
+    h += `<div class="gh">Start here</div><div class="grp">
+    <a class="r hasic" href="#order"><span class="ic big" style="--sc:var(--s1)">1→</span><span class="rt"><span class="tt">Learning order</span><span class="ss">${nd} of ${C.length} understood</span></span>${CHEV}</a>
+    <a class="r hasic" href="#map"><span class="ic big" style="--sc:var(--s7)">◇</span><span class="rt"><span class="tt">How formulas connect</span><span class="ss">Map of what builds on what</span></span>${CHEV}</a>
+    <a class="r hasic" href="#moves"><span class="ic big" style="--sc:var(--s2)">5</span><span class="rt"><span class="tt">The five moves</span><span class="ss">Every formula is one of these</span></span>${CHEV}</a></div>`;
+  }
+  let any = false;
+  GROUPS.forEach((g, k) => {
+    const cs = C.filter(c => c.g === g && (!q || c.t.toLowerCase().includes(q) || c.formula.toLowerCase().includes(q) || num(c).startsWith(q)));
+    if (!cs.length) return; any = true; const n = k + 1;
+    h += `<div class="gh s${n}"><span class="ic big s${n}" style="min-width:24px;height:22px;font-size:12px;border-radius:6px">${n}</span>${esc(g)}</div><div class="grp">${cs.map(c => calcRow(c)).join('')}</div>`;
+  });
+  if (!any) h += '<div class="empty">No formulas match.</div>';
+  h += `<p class="gf">Type percentages as plain numbers: 5 means 5%. There is no upper limit on any number.</p></div>`;
+  const keep = $('#q') && document.activeElement === $('#q');
+  $('#side').innerHTML = h; bindScroll($('#side'));
+  const qi = $('#q'); qi.oninput = e => { buildSide(e.target.value); const n = $('#q'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); };
+}
+
+/* ---------- routing ---------- */
+function route(idArg) {
+  const id = typeof idArg === 'string' ? idArg : (location.hash || '#home').slice(1);
+  const c = by(id), wasDetail = document.body.classList.contains('in-detail');
+  if (c) { openCalc(c); document.body.classList.add('in-detail'); }
+  else if (['map', 'order', 'moves'].includes(id)) { cur = { id }; info(id); document.body.classList.add('in-detail'); }
+  else {
+    cur = null; document.body.classList.remove('in-detail');
+    if (wasDetail && !isWide()) { document.body.classList.add('popping'); setTimeout(() => document.body.classList.remove('popping'), 320); }
+    $('#main').innerHTML = `<div class="hero-note"><div class="lt" style="margin-bottom:8px">Pick a formula</div><p>Choose one from the list. Start with 1.1 Future value.</p><p><a class="btn pri" href="#fv">Open 1.1</a></p></div>`;
+  }
+  const sc = $('#side').scrollTop; buildSide($('#q') ? $('#q').value : ''); $('#side').scrollTop = sc; $('#main').scrollTop = 0;
+}
+
+/* ---------- info screens ---------- */
+function info(kind) {
+  let t, s, body;
+  if (kind === 'map') {
+    t = 'How formulas connect'; s = 'Read left to right. An arrow means “is used by”: the formula on the left must be understood before the one it points to. Tap a box to open it. Press and hold a box on a computer to light up its links.';
+    body = `<div class="grp" style="padding:10px 12px"><div class="mapwrap" id="map"></div></div>`;
+  } else if (kind === 'order') {
+    t = 'Learning order'; s = `One order for all ${C.length}. Each step only needs the steps before it. Read the idea, try the numbers, then use Quiz until you stop guessing.`;
+    body = `<div class="grp">${PATH.map((id, k) => { const c = by(id); return `<a class="r hasic" href="#${id}"><span class="ic s${gi(c)}">${num(c)}</span><span class="rt"><span class="tt">${esc(short(c))}</span><span class="ss">Step ${k + 1} · ${esc(c.g)}</span></span>${S.done[id] ? '<span class="ck">✓</span>' : ''}${CHEV}</a>`; }).join('')}</div>`;
+  } else {
+    t = 'The five moves'; s = 'Every formula in the course is built from five simple moves. Learn the moves and the formulas stop being things to memorise.';
+    body = BB.map(b => `<div class="gh">${esc(b[0])}</div><div class="grp">${C.filter(c => c.bb === b[0]).map(c => calcRow(c, false)).join('')}</div><p class="gf"><b>${esc(b[1])}.</b> ${esc(b[2])}</p>`).join('');
+  }
+  $('#main').innerHTML = navBar(backBtn('Quant Lab'), t) + `<div class="inner"><h1 class="lt">${esc(t)}</h1><p class="sub">${esc(s)}</p>${body}</div>`;
+  bindScroll($('#main')); if (kind === 'map') drawMap();
+}
+
+/* ---------- map ---------- */
+function drawMap() {
+  const host = $('#map'); if (!host) return; const cols = Math.max(...Object.values(LV)) + 1, CW = 244, NW = 220, NH = 32, GAP = 9, top = 34;
+  const byL = {}; C.forEach(c => (byL[LV[c.id]] = byL[LV[c.id]] || []).push(c)); Object.values(byL).forEach(a => a.sort((x, y) => gi(x) - gi(y) || parseFloat(num(x).split('.')[1]) - parseFloat(num(y).split('.')[1])));
+  const pos = {}; let H = 0; for (let l = 0; l < cols; l++) { (byL[l] || []).forEach((c, k) => { pos[c.id] = { x: 6 + l * CW, y: top + k * (NH + GAP) }; }); H = Math.max(H, top + (byL[l] || []).length * (NH + GAP)); }
+  const W = 12 + cols * CW - (CW - NW); let sv = `<svg width="${W}" height="${H + 6}" viewBox="0 0 ${W} ${H + 6}" role="img" aria-label="Map of how the formulas connect">`;
+  for (let l = 0; l < cols; l++) sv += `<text x="${6 + l * CW}" y="18" class="mh">${'Level ' + (l + 1) + (l === 0 ? ' · starting points' : '')}</text>`;
+  C.forEach(c => PRE[c.id].forEach(p => { const a = pos[p], b = pos[c.id], x1 = a.x + NW, y1 = a.y + NH / 2, x2 = b.x, y2 = b.y + NH / 2, mx = (x1 + x2) / 2; sv += `<path class="me" data-a="${p}" data-b="${c.id}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`; }));
+  C.forEach(c => { const q = pos[c.id], lab = num(c) + ' ' + short(c); sv += `<a href="#${c.id}" class="mn s${gi(c)}" data-id="${c.id}"><rect x="${q.x}" y="${q.y}" width="${NW}" height="${NH}" rx="10"/><rect x="${q.x}" y="${q.y + 7}" width="4" height="${NH - 14}" rx="2" class="mb"/><text x="${q.x + 15}" y="${q.y + 21}">${esc(lab.length > 32 ? lab.slice(0, 31) + '…' : lab)}</text></a>`; });
+  host.innerHTML = sv + '</svg>';
+  host.querySelectorAll('.mn').forEach(n => { const id = n.dataset.id, rel = new Set([id, ...PRE[id], ...LEADS[id]]);
+    n.addEventListener('mouseenter', () => { host.classList.add('dim'); host.querySelectorAll('.me').forEach(e => e.classList.toggle('hl', e.dataset.a === id || e.dataset.b === id)); host.querySelectorAll('.mn').forEach(m => m.classList.toggle('hl', rel.has(m.dataset.id))); });
+    n.addEventListener('mouseleave', () => { host.classList.remove('dim'); host.querySelectorAll('.hl').forEach(e => e.classList.remove('hl')); }); });
+}
+
+/* ---------- calculator screen ---------- */
+function openCalc(c) {
+  cur = { id: c.id, seg: 'calc', raw: Object.assign(E.defaults(c), S.vals[c.id] || {}), quiz: null };
+  page(c);
+}
+function page(c) {
+  $('#main').innerHTML = navBar(backBtn('Quant Lab'), short(c)) + `<div class="inner s${gi(c)}"><div class="over">${gi(c)} · ${esc(c.g)}</div><h1 class="lt"><span class="nm">${num(c)}</span>${esc(c.t)}</h1>
+  <div class="seg" id="seg"><button data-s="calc">Calculate</button><button data-s="quiz">Quiz</button><button data-s="links">Connects</button></div><div id="body"></div></div>`;
+  bindScroll($('#main'));
+  $('#seg').querySelectorAll('button').forEach(b => b.onclick = () => setSeg(c, b.dataset.s));
+  setSeg(c, 'calc');
+}
+function setSeg(c, s) {
+  cur.seg = s; $('#seg').style.setProperty('--i', ['calc', 'quiz', 'links'].indexOf(s)); charts = [];
+  if (s === 'links') links(c); else if (s === 'calc') explore(c); else quiz(c, true);
+}
+const CL = {"capm": [["capm", "CAPM"]], "bond": [["bond-price", "Bond Pricing"]], "ddm": [["ggm", "Gordon Growth Model"], ["pe-ratio", "P/E Ratio & Justified P/E"]], "wacc": [["wacc", "WACC"]], "dur": [["mod-duration", "Modified Duration"], ["convexity", "Convexity Adjustment"]], "perf": [["sharpe", "Sharpe Ratio"], ["treynor-alpha", "Treynor Ratio & Jensen's Alpha"]], "portf2": [["port-var", "Portfolio Variance"]], "dupont": [["dupont", "DuPont Analysis"]], "npv": [["npv", "NPV & IRR"]], "pcp": [["put-call", "Put-Call Parity"]], "fv": [["tvm", "Time Value of Money"]], "ear": [["ear", "EAR from APR"]], "inv": [["lifo-fifo", "LIFO to FIFO Adjustment"]], "fwdp": [["forward-price", "Forward Pricing"]], "ytm": [["ytm-ytc-ytw", "YTM, YTC & YTW"]], "fwd": [["spot-forward", "Spot Rates & Forward Rates"]], "norm": [["z-score-ci", "Z-Scores & Confidence Intervals"]], "ttest": [["hyp-test", "Hypothesis Testing"]], "corr": [["regression", "Linear Regression"], ["cov-corr", "Covariance & Correlation"]], "ev": [["ev-ebitda", "EV/EBITDA"]], "fx": [["interest-rate-parity", "Interest Rate Parity"]], "dupont5": [["dupont5", "DuPont 5-Part"]], "ratios": [["liquidity", "Current, Quick & Cash Ratios"], ["solvency", "Debt-to-Equity & Interest Coverage"]], "loan": [["loan-amort", "Loan Amortisation"]], "lev": [["leverage-op", "DOL, DFL & DTL"]], "stats": [["cv", "Coefficient of Variation"]], "ret": [["hpr", "Holding Period Return"]], "beta": [["beta", "Beta"]], "opt": [["option-payoff", "Option Payoffs & Moneyness"]], "hf": [["hf-fees", "Hedge Fund Fee Structures"]]};
+function links(c) {
+  const st = PATH.indexOf(c.id) + 1, prev = PATH[st - 2], next = PATH[st], pre = PRE[c.id], lead = LEADS[c.id], rel = (c.rel || []).filter(id => pre.indexOf(id) < 0 && lead.indexOf(id) < 0).map(id => by(id)).filter(Boolean), cl = CL[c.id] || [];
+  $('#body').innerHTML = `<p class="sub" style="margin-top:12px">Where this formula sits in the course. The explanation of the idea lives in Concept Lab.</p>
+  ${cl.length ? `<div class="gh">Understand the idea</div><div class="grp">${cl.map(x => `<a class="r" data-concept="${x[0]}"><span class="rt"><span class="tt">${esc(x[1])}</span><span class="ss">Open in Concept Lab</span></span>${CHEV}</a>`).join('')}</div>` : ''}
+  <div class="gh">Built on</div><div class="grp">${pre.length ? pre.map(id => calcRow(by(id), false)).join('') : '<div class="cellpad"><p class="sub" style="margin:0">Nothing. This is a starting point.</p></div>'}</div>
+  <div class="gh">Leads to</div><div class="grp">${lead.length ? lead.map(id => calcRow(by(id), false)).join('') : '<div class="cellpad"><p class="sub" style="margin:0">Nothing further. This one stands on its own.</p></div>'}</div>
+  <p class="gf">Step ${st} of ${PATH.length} in the learning order.</p>
+  ${rel.length ? `<div class="gh">See also</div><div class="grp">${rel.map(r => calcRow(r, false)).join('')}</div>` : ''}
+  <div class="grp" style="margin-top:22px"><label class="swrow"><span>I understand this one</span><input type="checkbox" class="sw" id="dn" ${S.done[c.id] ? 'checked' : ''}></label></div>
+  <div class="pn">${next ? `<a class="btn pri full" href="#${next}" style="justify-content:center;text-align:center">Next: ${num(by(next))} ${esc(short(by(next)))}</a>` : ''}${prev ? `<a class="btn full" href="#${prev}" style="justify-content:center;text-align:center">Previous: ${num(by(prev))} ${esc(short(by(prev)))}</a>` : ''}</div>`;
+  $('#dn').onchange = e => { S.done[c.id] = e.target.checked; save(); const sc = $('#side').scrollTop; buildSide($('#q') ? $('#q').value : ''); $('#side').scrollTop = sc; };
+}
+function inputHTML(c, raw, locked) {
+  return c.in.map(i => {
+    const val = raw[i.k];
+    if (i.sel) return `<label class="fld"><span class="lb">${esc(i.l)}</span><span class="fv"><select data-k="${i.k}" ${locked ? 'disabled' : ''}>${i.sel.map(o => `<option value="${esc(o[0])}" ${String(o[0]) === String(val) ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select></span></label>`;
+    return `<label class="fld ${i.kind === 'list' ? 'col' : ''} ${locked ? 'ro' : ''}"><span class="lb">${esc(i.l)}</span><span class="fv"><input data-k="${i.k}" type="text" inputmode="${i.kind === 'list' ? 'text' : 'decimal'}" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(val)}" ${locked ? 'readonly' : ''}>${i.u && !i.sel ? `<em>${esc(i.u)}</em>` : ''}</span></label>`;
+  }).join('');
+}
+const WHY = {"fv": "To know what savings or an investment grows into.", "pv": "To judge what a future payment is worth in today's money.", "ear": "To compare loans or deposits that compound at different frequencies on one fair yearly rate.", "annuity": "To value or price anything paid in equal instalments, like rent, pensions or SIPs.", "perp": "To value something that pays forever, which is the base of stock valuation.", "loan": "To know your monthly payment and how much of it is interest.", "ret": "To measure how much an investment made, and what that is per year.", "geo": "To get the true average growth when returns go up and down.", "stats": "To measure how spread out returns are, which is the basic measure of risk.", "prob": "To find the average outcome and risk when the future has several possible scenarios.", "corr": "To see whether two assets move together, which decides diversification.", "norm": "To say how unusual an outcome is, and the chance of it happening.", "ttest": "To check whether a result is real or just luck in the sample.", "portf2": "To see how mixing two assets changes return and risk.", "capm": "To set the return you should demand for taking a given amount of market risk.", "beta": "To measure how strongly a stock moves with the market.", "perf": "To judge whether a fund's return was worth the risk it took.", "npv": "To decide whether a project creates value after paying for the money used.", "wacc": "To get the average cost of the firm's funding, used as the discount rate.", "ccc": "To see how many days cash is stuck in the business before it comes back.", "lev": "To see how much profit swings when sales or debt change.", "ratios": "To check if the company can pay its bills and survive its debt.", "dupont": "To split ROE into margin, efficiency and leverage, and see what drives it.", "dupont5": "To split ROE further, into tax, interest and operating effects.", "inv": "To see how the inventory method changes profit, tax and balance sheet.", "depr": "To see how the depreciation method changes profit over the years.", "ddm": "To value a stock from the dividends it will pay.", "ev": "To compare companies fairly regardless of how much debt they carry.", "sg": "To find how fast a firm can grow with its own profits and no new equity.", "bond": "To find the fair price of a bond for the yield investors want.", "ytm": "To find the return you earn if you buy a bond at this price and hold it.", "dur": "To estimate how much a bond price moves when interest rates move.", "fwd": "To find the rate the market expects for a future period from today's rates.", "opt": "To see profit or loss on an option at any final price.", "fwdp": "To find the fair price to agree today for buying something later.", "pcp": "To check that call, put, stock and bond prices are consistent, and spot mispricing.", "elast": "To see how demand reacts to a price change, and what happens to revenue.", "fx": "To find the fair forward exchange rate from the interest rates of two countries.", "fisher": "To strip inflation out of a rate and see the real return.", "hf": "To see what you keep after management and performance fees.", "cap": "To value an income property from the rent it earns."};
+function explainer(c, raw) {
+  const { r } = compute(c, raw); let ex = '';
+  if (r) { const m = r.out.find(o => o.main) || r.out[0]; const ins = c.in.slice(0, 3).map(i => { const o = i.sel ? (i.sel.find(s => String(s[0]) === String(raw[i.k])) || [])[1] : raw[i.k]; return o === undefined ? '' : `${i.l.replace(/\s*\(.*\)$/, '').toLowerCase()} ${o}${i.u ? ' ' + i.u.replace(/^\s+/, '') : ''}`; }).filter(Boolean).join(', '); ex = `<p><b>Example.</b> Take ${esc(ins)}. The answer, ${esc(m.l.toLowerCase())}, comes out as <b>${esc(outText(m))}</b>.</p>`; }
+  return `<div class="gh">What this means</div><div class="grp cellpad"><p>${esc(c.idea)}</p><p><b>Why you calculate it.</b> ${esc(WHY[c.id] || '')}</p>${ex}</div>`;
+}
+function explore(c) {
+  cur.seg = 'calc'; cur.quiz = null;
+  $('#body').innerHTML = explainer(c, E.defaults(c)) + `<div class="gh">Formula ${num(c)}</div><div class="grp cellpad"><p class="fm">${esc(c.formula)}</p></div><div class="gh">Your numbers</div><div class="grp" id="inp">${inputHTML(c, cur.raw)}</div><p class="gf">Percentages are plain numbers: 5 means 5%. Change anything and the result updates.</p>
+  <div class="btns"><button class="btn" id="rs">Reset to example</button></div><div id="res"></div><div id="work"></div><div class="gh" style="color:var(--green)">Quick sanity check</div><div class="grp cellpad"><p>${esc(c.sane)}</p></div>`;
+  $('#inp').querySelectorAll('[data-k]').forEach(el => { el.oninput = el.onchange = () => { cur.raw[el.dataset.k] = el.value; S.vals[c.id] = Object.assign({}, cur.raw); save(); show(c, cur.raw); }; });
+  $('#rs').onclick = () => { cur.raw = E.defaults(c); delete S.vals[c.id]; save(); explore(c); };
+  show(c, cur.raw);
+}
+
+function outText(o) { return o.s !== undefined ? o.s : f(o.v, o.d !== undefined ? o.d : 2) + (o.u || ''); }
+function compute(c, raw) { try { return { r: c.calc(E.parseVals(c, raw)) }; } catch (e) { return { err: e.message }; } }
+
+function show(c, raw, resHost) {
+  const { r, err } = compute(c, raw), host = resHost || $('#res');
+  if (err) { host.innerHTML = `<div class="gh">Result</div><div class="grp"><p class="err">${esc(err)}</p></div>`; $('#work').innerHTML = ''; charts = []; return; }
+  const m = r.out.find(o => o.main) || r.out[0], rest = r.out.filter(o => o !== m);
+  host.innerHTML = `<div class="gh">Result</div><div class="grp"><div class="res"><div class="bl">${esc(m.l)}</div><div class="bv">${esc(outText(m))}</div></div>${rest.map(o => `<div class="kv"><span>${esc(o.l)}</span><span class="n">${esc(outText(o))}</span></div>`).join('')}</div>`;
+  $('#work').innerHTML = `${(r.charts || []).map((sp, i) => `<div class="gh">${esc(sp.t)}</div><div class="grp chartcard">${sp.xl || sp.yl ? `<div class="axcap">${sp.yl ? 'Up: ' + esc(sp.yl) : ''}${sp.xl && sp.yl ? ' · ' : ''}${sp.xl ? 'Across: ' + esc(sp.xl) : ''}</div>` : ''}${legendHTML(sp)}<div class="chart" id="ch${i}"></div><details class="dt"><summary>Show as a table</summary>${tableHTML(sp)}</details></div>`).join('')}
+  <div class="gh">The working, with your numbers</div><div class="grp"><ol class="steps">${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>${r.keys ? `<div class="keys"><div class="lab">On a calculator</div><code>${esc(r.keys)}</code></div>` : ''}</div>`;
+  charts = (r.charts || []).map((sp, i) => [i, sp]); drawAll();
+}
+
+/* ---------- quiz ---------- */
+function quiz(c, fresh) {
+  let tries = 0, raw, res;
+  if (fresh || !cur.quiz) {
+    do { raw = E.genVals(c, R); const x = compute(c, raw); if (x.r && x.r.out.find(o => o.main) && Number.isFinite(x.r.out.find(o => o.main).v)) { res = x.r; break; } } while (++tries < 40);
+    if (!res) { explore(c); return; }
+    cur.quiz = { raw, res, done: false };
+  }
+  cur.seg = 'quiz'; const Q = cur.quiz, m = Q.res.out.find(o => o.main), st = S.q[c.id];
+  const gv = c.in.map(i => { let v = Q.raw[i.k]; if (i.sel) v = (i.sel.find(o => String(o[0]) === String(v)) || [0, v])[1]; return `<div class="kv"><span>${esc(i.l)}</span><b>${esc(v)}${i.u && !i.sel ? ' ' + esc(i.u) : ''}</b></div>`; }).join('');
+  $('#body').innerHTML = `<p class="sub" style="margin-top:12px">Work this out on your calculator first. Do not guess.${st ? ` Your record on this one: ${st[0]} of ${st[1]}.` : ''}</p>
+  <div class="gh">Given</div><div class="grp">${gv}</div>
+  <div class="gh">Find: ${esc(m.l.toLowerCase())}</div><div class="grp"><div class="ans"><input id="an" inputmode="decimal" autocomplete="off" placeholder="Your answer${m.u ? ' (' + esc(m.u.trim() || 'number') + ')' : ''}" ${Q.done ? 'readonly' : ''} value="${Q.done ? esc(Q.typed) : ''}"><button class="btn pri" id="ck" ${Q.done ? 'disabled' : ''}>Check</button></div></div>
+  <div id="fb"></div><div id="res"></div><div id="work"></div>`;
+  if (Q.done) feedback(c);
+  $('#ck').onclick = () => check(c); $('#an').onkeydown = e => { if (e.key === 'Enter') check(c); };
+  if (!Q.done) { try { $('#an').focus({ preventScroll: true }); } catch (e) { } }
+}
+function check(c) {
+  const Q = cur.quiz, t = $('#an').value.replace(/[,%\s]/g, ''), a = Number(t); if (t === '' || !Number.isFinite(a)) { $('#fb').innerHTML = '<div class="fbk no"><b>Type a number first</b></div>'; return; }
+  const m = Q.res.out.find(o => o.main), tol = Math.max(Math.abs(m.v) * 0.01, 0.02 * (m.d === 3 || m.d === 4 ? 0.5 : 1)), ok = Math.abs(a - m.v) <= tol;
+  Q.done = true; Q.typed = $('#an').value; Q.ok = ok; Q.ans = a;
+  const st = S.q[c.id] || [0, 0]; st[1]++; if (ok) st[0]++; S.q[c.id] = st; save(); const sc = $('#side').scrollTop; buildSide($('#q') ? $('#q').value : ''); $('#side').scrollTop = sc; quiz(c, false);
+}
+function feedback(c) {
+  const Q = cur.quiz, m = Q.res.out.find(o => o.main);
+  $('#fb').innerHTML = `<div class="fbk ${Q.ok ? 'ok' : 'no'}"><b>${Q.ok ? 'Correct' : 'Not quite'}</b>The answer is <b>${esc(outText(m))}</b>${Q.ok ? '.' : `, you typed ${esc(Q.typed)}. Read the working below and find the first line where your numbers differ.`}</div><div class="btns"><button class="btn pri" id="nx">Another question</button></div>`;
+  $('#nx').onclick = () => quiz(c, true);
+  show(c, Q.raw, $('#res'));
+}
+
+/* ---------- charts ---------- */
+const cv = i => `var(--c${(i || 0) + 1})`, DASH = ['', '7 5', '2 4'];
+function nice(lo, hi, n) {
+  if (!(hi > lo)) { lo -= 1; hi += 1; } const raw = (hi - lo) / n, p = Math.pow(10, Math.floor(Math.log10(raw))), q = raw / p, st = (q < 1.5 ? 1 : q < 3 ? 2 : q < 7 ? 5 : 10) * p;
+  const a = Math.floor(lo / st + 1e-9) * st, b = Math.ceil(hi / st - 1e-9) * st, t = []; for (let v = a; v <= b + st / 2; v += st) t.push(+v.toFixed(10)); return { t, st, lo: a, hi: b };
+}
+const decs = st => st >= 1 ? 0 : Math.min(4, Math.ceil(-Math.log10(st) - 1e-9));
+function tk(v, st) { const a = Math.abs(v); if (a >= 1e7) return f(v / 1e6, 1) + 'M'; return f(v, decs(st)); }
+function legendHTML(sp) {
+  if (sp.type === 'bar' || sp.type === 'scatter' || !sp.series || sp.series.length < 2) return '';
+  return `<div class="lg">${sp.series.map((s, i) => `<span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="${cv(s.c !== undefined ? s.c : i)}" stroke-width="2.4" stroke-dasharray="${DASH[s.ls || 0]}" stroke-linecap="round"/></svg>${esc(s.n)}</span>`).join('')}</div>`;
+}
+function tableHTML(sp) {
+  if (sp.type === 'bar') return `<table class="dtab"><tr><th>${esc(sp.xl || 'Item')}</th><th>Value</th></tr>${sp.bars.map(b => `<tr><td>${esc(b.l)}</td><td class="n">${f(b.v, sp.d)}${sp.u || ''}</td></tr>`).join('')}</table>`;
+  if (sp.type === 'scatter') return '<p class="mini">Simulated illustration points; no table.</p>';
+  const s0 = sp.series[0].p, n = s0.length, idx = [...new Set(Array.from({ length: 9 }, (_, k) => Math.round(k * (n - 1) / 8)))];
+  return `<table class="dtab"><tr><th>${esc(sp.xl || 'x')}</th>${sp.series.map(s => `<th>${esc(s.n)}</th>`).join('')}</tr>${idx.map(i => `<tr><td>${f(s0[i][0], 2)}</td>${sp.series.map(s => `<td class="n">${s.p[i] ? f(s.p[i][1], sp.d === undefined ? 2 : sp.d) : '—'}</td>`).join('')}</tr>`).join('')}</table>`;
+}
+function interp(p, x) { for (let i = 1; i < p.length; i++) { const a = p[i - 1], b = p[i]; if ((a[0] - x) * (b[0] - x) <= 0) { const t = b[0] === a[0] ? 0 : (x - a[0]) / (b[0] - a[0]); return a[1] + t * (b[1] - a[1]); } } return p[p.length - 1][1]; }
+const tip = () => $('#tip');
+function showTip(html, x, y) { const t = tip(); t.innerHTML = html; t.style.display = 'block'; const w = t.offsetWidth; t.style.left = Math.min(window.innerWidth - w - 8, Math.max(8, x + 14)) + 'px'; t.style.top = (y + 14) + 'px'; }
+function hideTip() { tip().style.display = 'none'; }
+function drawAll() { charts.forEach(([i, sp]) => { const h = $('#ch' + i); if (h) draw(h, sp); }); }
+function draw(host, sp) { host.innerHTML = ''; const W = Math.max(260, host.clientWidth || 600); sp.type === 'bar' ? drawBar(host, sp, W) : drawLine(host, sp, W); }
+
+function drawLine(host, sp, W) {
+  const sc = sp.type === 'scatter', series = sp.series || [], all = sc ? sp.pts : [].concat(...series.map(s => s.p));
+  let xs = all.map(p => p[0]).concat((sp.marks || []).map(m => m.x), (sp.vl || []).map(v => v.x)), ys = all.map(p => p[1]).concat((sp.marks || []).map(m => m.y), (sp.hl || []).map(h => h.y));
+  if (sp.fit) { xs = xs.concat(sp.fit.map(p => p[0])); ys = ys.concat(sp.fit.map(p => p[1])); }
+  const xmin = Math.min(...xs), xmax = Math.max(...xs); let ymn = Math.min(...ys), ymx = Math.max(...ys); if (sp.ymax) ymx = Math.min(ymx, sp.ymax); if (sp.noy) ymn = Math.min(ymn, 0);
+  const ny = nice(ymn, ymx, 5), nx = nice(xmin, xmax, W < 420 ? 4 : 6), ylab = ny.t.map(v => tk(v, ny.st)), H = Math.round(Math.min(340, Math.max(210, W * 0.52)));
+  const m = { l: sp.noy || sc ? 10 : 14 + Math.max(...ylab.map(s => s.length)) * 6.4, r: 16, t: 12, b: sc ? 10 : 26 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const X = v => m.l + (sp.rev ? (xmax - v) : (v - xmin)) / ((xmax - xmin) || 1) * pw, Y = v => m.t + (ny.hi - v) / (ny.hi - ny.lo) * ph, id = 'c' + Math.random().toString(36).slice(2, 8);
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(sp.t)}"><defs><clipPath id="${id}"><rect x="${m.l}" y="${m.t - 2}" width="${pw}" height="${ph + 4}"/></clipPath></defs>`;
+  if (!sc || true) ny.t.forEach((v, i) => { s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/>`; if (!sp.noy && !sc) s += `<text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end" class="tx">${ylab[i]}</text>`; });
+  s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${m.t + ph}" y2="${m.t + ph}" class="ax"/>`;
+  if (!sc) nx.t.filter(v => v >= xmin - 1e-9 && v <= xmax + 1e-9).forEach(v => { s += `<text x="${X(v)}" y="${m.t + ph + 17}" text-anchor="middle" class="tx">${tk(v, nx.st)}</text>`; });
+  s += '<g clip-path="url(#' + id + ')">';
+  (sp.sh || []).forEach(r => { const p = series[0].p.filter(q => q[0] > r.x0 && q[0] < r.x1), pts = [[r.x0, interp(series[0].p, r.x0)], ...p, [r.x1, interp(series[0].p, r.x1)]]; s += `<polygon points="${[[r.x0, ny.lo], ...pts, [r.x1, ny.lo]].map(q => X(q[0]) + ',' + Y(q[1])).join(' ')}" fill="${cv(0)}" opacity=".22"/>`; });
+  if (sc) { sp.pts.forEach(p => { s += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.4" fill="${cv(0)}" opacity=".6"/>`; }); if (sp.fit) s += `<line x1="${X(sp.fit[0][0])}" y1="${Y(sp.fit[0][1])}" x2="${X(sp.fit[1][0])}" y2="${Y(sp.fit[1][1])}" stroke="${cv(1)}" stroke-width="2.4" stroke-linecap="round"/>`; }
+  (sp.hl || []).forEach(h => { s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(h.y)}" y2="${Y(h.y)}" class="rl"/>`; });
+  (sp.vl || []).forEach(v => { s += `<line x1="${X(v.x)}" x2="${X(v.x)}" y1="${m.t}" y2="${m.t + ph}" class="rl"/>`; });
+  series.forEach((se, i) => { s += `<path d="${se.p.map((p, k) => (k ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${cv(se.c !== undefined ? se.c : i)}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${DASH[se.ls || 0]}"/>`; });
+  s += '</g>';
+  (sp.hl || []).forEach(h => { if (h.l) s += `<text x="${m.l + pw - 4}" y="${Y(h.y) - 5}" text-anchor="end" class="tx">${esc(h.l)}</text>`; });
+  (sp.vl || []).forEach(v => { if (v.l) s += `<text x="${X(v.x) + 4}" y="${m.t + 11}" class="tx">${esc(v.l)}</text>`; });
+  (sp.marks || []).forEach(k => { const x = X(k.x), y = Y(Math.min(k.y, ny.hi)), left = (x - m.l) / pw > 0.62; s += `<circle cx="${x}" cy="${y}" r="5.5" fill="${cv(0)}" stroke="var(--card)" stroke-width="2"/>`; if (k.l) s += `<text x="${x + (left ? -9 : 9)}" y="${y - 8}" text-anchor="${left ? 'end' : 'start'}" class="mk">${esc(k.l)}</text>`; });
+  if (!sc) s += `<line id="${id}x" y1="${m.t}" y2="${m.t + ph}" class="cx" style="display:none"/>${series.map((se, i) => `<circle id="${id}d${i}" r="4.5" fill="${cv(se.c !== undefined ? se.c : i)}" stroke="var(--card)" stroke-width="2" style="display:none"/>`).join('')}<rect id="${id}o" x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="transparent"/>`;
+  s += '</svg>'; host.innerHTML = s;
+  if (sc) return;
+  const o = document.getElementById(id + 'o'), lx = document.getElementById(id + 'x');
+  const mv = e => { const r = o.getBoundingClientRect(), px = (e.touches ? e.touches[0].clientX : e.clientX) - r.left, fr = Math.min(1, Math.max(0, px / pw)), xv = sp.rev ? xmax - fr * (xmax - xmin) : xmin + fr * (xmax - xmin); let rows = `<b>${esc(sp.xl || 'x')}: ${f(xv, 2)}</b>`;
+    lx.setAttribute('x1', m.l + px); lx.setAttribute('x2', m.l + px); lx.style.display = '';
+    series.forEach((se, i) => { let best = se.p[0]; se.p.forEach(p => { if (Math.abs(p[0] - xv) < Math.abs(best[0] - xv)) best = p; }); const d = document.getElementById(id + 'd' + i); d.setAttribute('cx', X(best[0])); d.setAttribute('cy', Y(Math.min(best[1], ny.hi))); d.style.display = ''; rows += `<br><span class="sw2" style="background:${cv(se.c !== undefined ? se.c : i)}"></span>${esc(series.length > 1 ? se.n + ': ' : '')}${f(best[1], sp.d === undefined ? 2 : sp.d)}`; });
+    showTip(rows, (e.touches ? e.touches[0].clientX : e.clientX), (e.touches ? e.touches[0].clientY : e.clientY)); };
+  const lv = () => { lx.style.display = 'none'; series.forEach((_, i) => document.getElementById(id + 'd' + i).style.display = 'none'); hideTip(); };
+  o.addEventListener('mousemove', mv); o.addEventListener('touchmove', mv, { passive: true }); o.addEventListener('mouseleave', lv); o.addEventListener('touchend', lv);
+}
+
+function wrap(l, n) { const w = String(l).split(' '), out = []; let cur2 = ''; w.forEach(x => { if ((cur2 + ' ' + x).trim().length > n && cur2) { out.push(cur2); cur2 = x; } else cur2 = (cur2 + ' ' + x).trim(); }); out.push(cur2); return out.slice(0, 3); }
+function drawBar(host, sp, W) {
+  const B = sp.bars, n = B.length, vals = B.map(b => b.v).concat((sp.hl || []).map(h => h.y), [0]), ny = nice(Math.min(...vals), Math.max(...vals), 5), ylab = ny.t.map(v => tk(v, ny.st));
+  const ml = 14 + Math.max(...ylab.map(s => s.length)) * 6.4, mr = 12, pw = W - ml - mr, band = pw / n, cpl = Math.max(4, Math.floor(band / 6.6)), lines = B.map(b => wrap(b.l, cpl)), rot = B.some(b => String(b.l).split(' ').some(w => w.length > cpl)), nl = Math.max(...lines.map(l => l.length)), mb = rot ? 16 + Math.max(...B.map(b => String(b.l).length)) * 4.2 : 10 + nl * 13, mt = 20, H = Math.round(Math.min(320, Math.max(200, W * 0.5))) + mb - 24, ph = H - mt - mb;
+  const Y = v => mt + (ny.hi - v) / (ny.hi - ny.lo) * ph, bw = Math.min(64, band * 0.64); let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(sp.t)}">`;
+  ny.t.forEach((v, i) => { s += `<line x1="${ml}" x2="${ml + pw}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${ml - 6}" y="${Y(v) + 4}" text-anchor="end" class="tx">${ylab[i]}</text>`; });
+  s += `<line x1="${ml}" x2="${ml + pw}" y1="${Y(0)}" y2="${Y(0)}" class="ax"/>`;
+  B.forEach((b, i) => {
+    const cx = ml + band * (i + 0.5), x = cx - bw / 2, y0 = Y(0), y1 = Y(b.v), r = Math.min(4, Math.abs(y1 - y0) / 2), up = b.v >= 0, col = cv(b.c || 0);
+    const d = up ? `M${x},${y0}V${y1 + r}Q${x},${y1} ${x + r},${y1}H${x + bw - r}Q${x + bw},${y1} ${x + bw},${y1 + r}V${y0}Z` : `M${x},${y0}V${y1 - r}Q${x},${y1} ${x + r},${y1}H${x + bw - r}Q${x + bw},${y1} ${x + bw},${y1 - r}V${y0}Z`;
+    s += `<path d="${d}" fill="${col}" data-i="${i}" class="bar"/>`;
+    if (n <= 12) s += `<text x="${cx}" y="${up ? y1 - 5 : y1 + 13}" text-anchor="middle" class="vl">${f(b.v, sp.d)}${sp.u || ''}</text>`;
+    if (rot) s += `<text transform="translate(${cx + 4},${H - mb + 14}) rotate(-38)" text-anchor="end" class="tx">${esc(b.l)}</text>`; else lines[i].forEach((ln, k) => { s += `<text x="${cx}" y="${H - mb + 15 + k * 13}" text-anchor="middle" class="tx">${esc(ln)}</text>`; });
+  });
+  (sp.hl || []).forEach(h => { s += `<line x1="${ml}" x2="${ml + pw}" y1="${Y(h.y)}" y2="${Y(h.y)}" class="rl"/>` + (h.l ? `<text x="${ml + pw - 2}" y="${Y(h.y) - 5}" text-anchor="end" class="tx">${esc(h.l)}</text>` : ''); });
+  host.innerHTML = s + '</svg>';
+  host.querySelectorAll('.bar').forEach(el => { const b = B[+el.dataset.i], mv = e => showTip(`<b>${esc(b.l)}</b><br>${f(b.v, Math.max(sp.d || 0, 2))}${sp.u || ''}`, e.clientX, e.clientY); el.addEventListener('mousemove', mv); el.addEventListener('mouseleave', hideTip); el.addEventListener('touchstart', e => { const t = e.touches[0]; mv({ clientX: t.clientX, clientY: t.clientY }); }, { passive: true }); });
+}
+
+/* ---------- boot ---------- */
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { drawAll(); if (cur && cur.id === 'map') drawMap(); }, 120); });
+window.addEventListener('hashchange', () => route());
+function go(id) { try { history.replaceState(null, '', '#' + id); } catch (e) { } route(id); }
+document.addEventListener('click', e => {
+  const cn = e.target.closest && e.target.closest('[data-concept]'); if (cn) { e.preventDefault(); if (window.parent !== window) window.parent.postMessage({ type: 'open-concept', id: cn.dataset.concept }, '*'); else location.href = 'concept-lab.html'; return; }
+  const bk = e.target.closest && e.target.closest('[data-back]'); if (bk) { e.preventDefault(); go('home'); return; }
+  const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); go(a.getAttribute('href').slice(1));
+});
+route();
+})();
+</script></body></html>
