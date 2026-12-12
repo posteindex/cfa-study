@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CFA Study">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>CFA Study · Thefynprint</title>
+<meta name="claude:search" content="A study hub for CFA Level I with two tools: Concept Lab (concept cards, drills, ethics, shorts, cases, what-if) and Quant Lab (41 formula calculators with charts and quizzes). Designed like an Apple app.">
+<style>
+:root{color-scheme:light dark;--bg:#f2f2f7;--cell:#fff;--label:#000;--l2:rgba(60,60,67,.6);--l3:rgba(60,60,67,.3);--sep:rgba(60,60,67,.18);--fill:rgba(120,120,128,.12);--blue:#007aff;--green:#34c759;--press:#d1d1d6;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;--round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,sans-serif;
+  --tab:68px;--safe:env(safe-area-inset-bottom,0px);--ease:cubic-bezier(.22,.9,.28,1)}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--cell:#1c1c1e;--label:#fff;--l2:rgba(235,235,245,.6);--l3:rgba(235,235,245,.3);--sep:rgba(84,84,88,.65);--fill:rgba(120,120,128,.24);--blue:#0a84ff;--green:#30d158;--press:#3a3a3c}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--label);font:17px/1.35 var(--sans);letter-spacing:-.022em;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;letter-spacing:inherit;color:inherit}
+#home{position:fixed;inset:0 0 calc(var(--tab) + var(--safe)) 0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:env(safe-area-inset-top)}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 40px}
+.nb{height:52px;display:flex;align-items:center;justify-content:flex-end}
+.date{font-size:13px;font-weight:600;color:var(--l2);text-transform:uppercase;letter-spacing:.01em;margin:0}
+h1{font:700 34px/1.1 var(--sans);letter-spacing:-.034em;margin:2px 0 18px}
+.gh{font-size:13px;text-transform:uppercase;color:var(--l2);padding:24px 16px 7px;letter-spacing:-.01em}
+.gf{font-size:13px;color:var(--l2);padding:7px 16px 0;line-height:1.4}
+.grp{background:var(--cell);border-radius:12px;overflow:hidden}
+.r{display:flex;align-items:center;gap:14px;min-height:52px;padding:8px 16px;position:relative;cursor:pointer;width:100%;border:0;background:none;text-align:left;transition:background .12s}
+.r+.r::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
+.r.ic+.r.ic::before{left:74px}
+.r:active{background:var(--press)}
+.r .t{flex:1;min-width:0}.r .t b{display:block;font-weight:400}.r .t small{display:block;font-size:13px;color:var(--l2);line-height:1.3}
+.r .tr{color:var(--l2);font-size:15px}
+.chev{width:8px;height:14px;color:var(--l3);flex:none}
+.app{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)}
+.app svg{width:26px;height:26px}
+.a1{background:linear-gradient(160deg,#5ac8fa,#007aff)}.a2{background:linear-gradient(160deg,#6ee07f,#1fa24a)}
+.r.big{min-height:76px}.r.big .t b{font-size:19px;font-weight:600}
+.ex{display:flex;align-items:flex-end;justify-content:space-between;padding:18px 16px}
+.ex .n{font:700 64px/1 var(--round);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ex .c{color:var(--l2);font-size:15px;line-height:1.35;text-align:right}
+.ex .c b{display:block;color:var(--label);font-weight:600;font-size:17px}
+.bar{height:4px;border-radius:99px;background:var(--fill);margin:0 16px 16px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:var(--blue);width:0;transition:width .7s var(--ease)}
+#stage{position:fixed;inset:0 0 calc(var(--tab) + var(--safe)) 0;z-index:2;display:none;background:var(--bg)}
+#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg);display:none}#stage iframe.on{display:block}
+body.tool-open #home{display:none}body.tool-open #stage{display:block}
+/* floating tab bar, glass */
+#tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + var(--safe));z-index:10;display:flex;gap:2px;padding:5px;border-radius:999px;width:min(400px,calc(100vw - 24px));
+  background:color-mix(in srgb,var(--cell) 70%,transparent);-webkit-backdrop-filter:saturate(180%) blur(28px);backdrop-filter:saturate(180%) blur(28px);box-shadow:0 8px 32px rgba(0,0,0,.16),inset 0 .5px 0 rgba(255,255,255,.6),0 0 0 .5px var(--sep)}
+#tabs button{flex:1;border:0;background:none;color:var(--l2);border-radius:999px;padding:7px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:600;letter-spacing:0;cursor:pointer;transition:background .25s var(--ease),color .2s}
+#tabs svg{width:24px;height:24px}
+#tabs button.on{color:var(--blue);background:var(--fill)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="home">
+  <div class="wrap">
+    <div class="nb"><p class="date" id="date"></p></div>
+    <h1>Study</h1>
+
+    <div class="gh">Tools</div>
+    <div class="grp">
+      <button class="r ic big" data-go="concept">
+        <span class="app a1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0012 3z"/></svg></span>
+        <span class="t"><b>Concept Lab</b><small id="cSub">Understand the idea first</small></span>
+        <svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg>
+      </button>
+      <button class="r ic big" data-go="quant">
+        <span class="app a2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3.5"/><path d="M8 8h8M8.5 13h2M13.5 13h2M8.5 17h2M13.5 17h2"/></svg></span>
+        <span class="t"><b>Quant Lab</b><small id="qSub">41 formulas, with charts and quizzes</small></span>
+        <svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <p class="gf">Concept Lab explains the idea. Quant Lab makes you practise the numbers. Use both on the same topic.</p>
+
+    <div class="gh">Got 5 minutes?</div>
+    <div class="grp">
+      <button class="r" data-go="concept" data-act="shorts"><span class="t"><b>Shorts</b><small>Swipe through concepts, one card at a time</small></span><svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></button>
+      <button class="r" data-go="concept" data-act="drills"><span class="t"><b>Drills</b><small>Higher, lower or no change</small></span><svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></button>
+      <button class="r" data-go="quant" data-hash="fv"><span class="t"><b>Start Quant Lab at 1.1</b><small>Future value, the first step in the learning order</small></span><svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></button>
+      <button class="r" data-go="quant" data-hash="map"><span class="t"><b>How formulas connect</b><small>Map of what builds on what</small></span><svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></button>
+    </div>
+    <p class="gf">Your progress is saved on this device. On iPhone, tap Share in Safari, then Add to Home Screen, and it opens like an app.</p>
+  </div>
+</main>
+
+<section id="stage"></section>
+
+<nav id="tabs" aria-label="Switch tool">
+  <button data-go="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 01-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 014 19z"/></svg>Study</button>
+  <button data-go="concept"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0012 3z"/></svg>Concept Lab</button>
+  <button data-go="quant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3.5"/><path d="M8 8h8M8.5 13h2M13.5 13h2M8.5 17h2M13.5 17h2"/></svg>Quant Lab</button>
+</nav>
+
+<script>
+(function(){
+  var SRC={concept:'concept-lab.html',quant:'quant-lab.html'},frames={},cur='home';
+  var $=function(s){return document.querySelector(s)};
+  var now=new Date();
+  $('#date').textContent=now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+  function jget(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+  function progress(){
+    var q=jget('cfa-quant-v1'),n=q&&q.done?Object.keys(q.done).filter(function(k){return q.done[k]}).length:0;
+    $('#qSub').textContent=n?(n+' of 41 understood'):'41 formulas, with charts and quizzes';
+    var s=jget('cfaShorts.seen'),c=s?(Array.isArray(s)?s.length:Object.keys(s).length):0;
+    $('#cSub').textContent=c?(c+' shorts seen'):'Understand the idea first';
+  }
+  function mk(name,hash){
+    if(frames[name])return frames[name];
+    var f=document.createElement('iframe');f.title=name==='concept'?'Concept Lab':'Quant Lab';
+    f.src=SRC[name]+(hash?'#'+hash:'');$('#stage').appendChild(f);frames[name]=f;return f;
+  }
+  function show(name,opt){
+    opt=opt||{};cur=name;
+    document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.go===name)});
+    if(name==='home'){document.body.classList.remove('tool-open');progress();return}
+    var fresh=!frames[name],f=mk(name,opt.hash);
+    document.body.classList.add('tool-open');
+    Object.keys(frames).forEach(function(k){frames[k].classList.toggle('on',k===name)});
+    if(!fresh&&opt.hash!==undefined&&name==='quant'){try{f.contentWindow.location.hash=opt.hash||'home'}catch(e){f.src=SRC[name]+(opt.hash?'#'+opt.hash:'')}}
+    if(opt.act&&name==='concept'){
+      var run=function(){try{var b=f.contentDocument.querySelector('.mode-btn[data-mode="'+opt.act+'"]');if(b)b.click()}catch(e){}};
+      if(fresh){f.addEventListener('load',function(){setTimeout(run,300)},{once:true})}else run();
+    }
+  }
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(!b)return;show(b.dataset.go,{act:b.dataset.act,hash:b.dataset.hash})});
+  window.addEventListener('message',function(e){var d=e.data||{};
+    if(d.type==='open-quant'){show('quant',{hash:d.id})}
+    if(d.type==='open-concept'){var fresh=!frames.concept;show('concept',{});var f=frames.concept;var run=function(){try{var w=f.contentWindow;var m=w.document.querySelector('.mode-btn[data-mode="concepts"]');if(m)m.click();w.openConcept(d.id)}catch(x){}};if(fresh)f.addEventListener('load',function(){setTimeout(run,300)},{once:true});else run()}});
+  window.addEventListener('focus',progress);
+  progress();
+})();
+</script>
+</body>
+</html>
