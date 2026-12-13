@@ -147,6 +147,17 @@ details.dt{margin:2px 4px}details summary{font-size:13px;color:var(--blue);curso
 .ans input{min-width:0;flex:1 1 auto}.ans .btn{flex:0 0 auto}
 .rt,.tt,.ss{min-width:0;overflow-wrap:anywhere}
 .cellpad p+p{margin-top:8px}
+/* calculator badge */
+.cb{flex:none;font:600 11px/1 var(--sans);letter-spacing:.02em;text-transform:uppercase;padding:4px 7px;border-radius:6px;white-space:nowrap}
+.cbc{color:var(--orange);background:color-mix(in srgb,var(--orange) 16%,transparent)}
+.cbp{color:var(--green);background:color-mix(in srgb,var(--green) 16%,transparent)}
+.cbline{display:flex;align-items:flex-start;gap:9px;margin-top:11px}
+.cbline span{font-size:13px;color:var(--l2);line-height:1.35}
+/* shortcuts sheet */
+.r.sc{min-height:44px;padding-top:8px;padding-bottom:8px}
+.r.sc .rt .fx{display:block;font:500 13px/1.3 var(--mono);letter-spacing:0;color:var(--l2);overflow-wrap:anywhere}
+.r.sc .rt .ss{display:block;font-size:15px;line-height:1.3;color:var(--label);margin-top:3px;overflow-wrap:anywhere}
+.r.sc .cb{margin-left:2px}
 </style></head><body>
 <div id="app"><aside id="side"></aside><main id="main"></main></div>
 <div id="tip"></div>
@@ -1108,6 +1119,54 @@ const NUM = {}, CNT = {}; C.forEach(c => { const gi = GROUPS.indexOf(c.g) + 1; C
 const gi = c => GROUPS.indexOf(c.g) + 1, num = c => NUM[c.id];
 C.sort((a, b) => gi(a) - gi(b) || parseFloat(NUM[a.id].split('.')[1]) - parseFloat(NUM[b.id].split('.')[1]));
 const short = c => c.t.split(':')[0].split(' (')[0];
+
+/* Shortcuts sheet: the compressed form, the trigger that says when to reach for it, and whether the calculator is needed.
+   [short form, trigger, need, why] */
+const SHORTCUT = {
+  fv: ['FV = PV(1 + r/m)^(mn)', 'Money grows forward: what a sum becomes.', 'calc', 'The (1 + r) power is calculator work.'],
+  pv: ['PV = FV ÷ (1 + r/m)^(mn)', 'A future amount brought back to today.', 'calc', 'Discounting is a power, so punch it.'],
+  ear: ['EAR = (1 + r/m)^m − 1', 'Two rates with different compounding: which really pays more.', 'calc', 'The m-th power is the calculator.'],
+  annuity: ['PV = PMT[1 − (1+r)^−n] ÷ r', 'Equal payments in a row: rent, EMI, pension.', 'calc', 'A negative power, so use the machine.'],
+  perp: ['PV = C ÷ r   (growing: C₁ ÷ (r − g))', 'The payments never stop.', 'paper', 'One division. Do it by hand to see the idea.'],
+  loan: ['PMT = Loan × i ÷ [1 − (1+i)^−N]', 'The fixed instalment, and how much of it is interest.', 'calc', 'A negative power over N periods.'],
+  ret: ['HPR = (P₁ + income − P₀) ÷ P₀;  annual = (1+HPR)^(1/y) − 1', 'How much it made, and what that is per year.', 'calc', 'The y-th root for the annual figure.'],
+  geo: ['Geo = [Π(1 + r)]^(1/n) − 1', 'Returns that went up and down: the true average.', 'calc', 'The n-th root is the calculator.'],
+  stats: ['s² = Σ(x − x̄)² ÷ (n − 1);  SD = √s²', 'How spread out the returns are.', 'calc', 'Sum of squares and a root.'],
+  prob: ['E(X) = Σ p·x;  σ² = Σ p(x − E)²', 'Several possible outcomes, each with a chance.', 'calc', 'The weights and the root make this calculator work.'],
+  corr: ['ρ = Cov ÷ (σ₁ × σ₂)', 'Do the two move together?', 'calc', 'You need both SDs first, which means the calculator.'],
+  norm: ['z = (x − mean) ÷ SD', 'How unusual is this outcome?', 'paper', 'One subtraction and a division; the probability comes from the z-values you memorise.'],
+  ttest: ['t = (x̄ − μ₀) ÷ (s ÷ √n)', 'Is the result real, or sample luck?', 'calc', 'The √n and the t-table lookup.'],
+  portf2: ['σp² = w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρσ₁σ₂', 'Mix two assets: what risk do you end up with?', 'calc', 'Squares, cross terms and a root.'],
+  capm: ['E(R) = Rf + β(E(Rm) − Rf)', 'The return to demand for this much beta.', 'paper', 'One multiplication and an add.'],
+  beta: ['β = ρ × σi ÷ σm', 'How hard the stock moves with the market.', 'paper', 'One multiplication and a division.'],
+  perf: ['Sharpe = (Rp − Rf) ÷ σp;  α = Rp − [Rf + β(Rm − Rf)]', 'Was the fund\u2019s return worth the risk it took?', 'paper', 'Four short ratios; no powers anywhere.'],
+  npv: ['NPV = −Cost + Σ CFt ÷ (1+r)^t', 'Should this project go ahead?', 'calc', 'Each year is a power; IRR needs a solve.'],
+  wacc: ['WACC = (E/V)Re + (D/V)Rd(1 − t)', 'The discount rate for the whole firm.', 'paper', 'Two or three products and a sum.'],
+  ccc: ['CCC = DIO + DSO − DPO', 'How long cash is stuck in the business.', 'paper', 'Three ratios, one add and one subtract.'],
+  lev: ['DOL = Q(P − V) ÷ EBIT;  DTL = DOL × DFL', 'How far profit swings when sales move.', 'paper', 'Percentage changes and one division each.'],
+  ratios: ['Current = CA ÷ CL;  D/E = Debt ÷ Equity', 'Can it pay its bills and carry its debt?', 'paper', 'Plain divisions.'],
+  dupont: ['ROE = margin × turnover × leverage', 'Why is ROE what it is?', 'paper', 'Three ratios multiplied.'],
+  dupont5: ['ROE = tax × interest × operating × turnover × leverage', 'Split ROE into its five drivers.', 'paper', 'Five ratios multiplied.'],
+  inv: ['FIFO: oldest cost first;  WA = total cost ÷ units', 'The inventory method changes profit and tax.', 'paper', 'Adding and dividing; write the layers out.'],
+  depr: ['SL = (Cost − Salvage) ÷ Life;  DDB = (2 ÷ Life) × Book', 'How depreciation hits profit each year.', 'paper', 'Halving and dividing, year by year.'],
+  ddm: ['V₀ = D₁ ÷ (r − g)', 'Value a share from the dividends it pays.', 'paper', 'One division; the whole idea sits in (r − g).'],
+  ev: ['EV = Market cap + Debt − Cash', 'Compare firms that carry different debt.', 'paper', 'Add and subtract, then one division.'],
+  sg: ['g = ROE × (1 − payout)', 'How fast it can grow without new equity.', 'paper', 'One subtraction and a product.'],
+  bond: ['P = Σ C ÷ (1+y/m)^k + F ÷ (1+y/m)^N', 'The fair price of a bond at a given yield.', 'calc', 'A stream of powers, or the TVM keys.'],
+  ytm: ['y solves: Price = Σ CF ÷ (1 + y/m)^k', 'The return if you buy at this price and hold.', 'calc', 'It is a solve; the approximation is paper, the answer is not.'],
+  dur: ['ModDur = MacDur ÷ (1 + y/m);  %ΔP ≈ −ModDur × Δy', 'How far the price moves when yields move.', 'calc', 'Macaulay duration is a weighted sum over every period.'],
+  fwd: ['F = [(1+S_B)^B ÷ (1+S_A)^A]^(1/(B−A)) − 1', 'The rate the market implies for a future period.', 'calc', 'Powers and a root.'],
+  opt: ['Call = max(S − K, 0);  profit = payoff − premium', 'What an option pays at expiry.', 'paper', 'Just max, minus the premium.'],
+  fwdp: ['F₀ = S₀(1 + r)^T − FV(income)', 'The fair price to agree today for delivery later.', 'calc', 'Compounding to expiry.'],
+  pcp: ['c + K ÷ (1 + r)^T = p + S₀', 'Find the missing put or call price.', 'calc', 'Discounting the strike is a power unless T is one year.'],
+  elast: ['E = |%ΔQ ÷ %ΔP|', 'Does a price cut raise revenue or lower it?', 'paper', 'Two percentage changes and a division.'],
+  fx: ['F = S[(1 + r_price) ÷ (1 + r_base)]^T', 'The forward exchange rate from two interest rates.', 'calc', 'A ratio raised to T.'],
+  fisher: ['(1 + real) = (1 + nominal) ÷ (1 + inflation)', 'Strip inflation out of a rate.', 'paper', 'One division; the subtraction is the shortcut.'],
+  hf: ['Net = gross − management fee − incentive fee', 'What you keep after 2 and 20.', 'paper', 'Percentages of a number, then subtract.'],
+  cap: ['Cap rate = NOI ÷ Value', 'Value a property from the rent it earns.', 'paper', 'One division.']
+};
+C.forEach(c => { const x = SHORTCUT[c.id]; if (x) { c.sf = x[0]; c.when = x[1]; c.need = x[2]; c.why = x[3]; } });
+const BADGE = c => c.need ? `<span class="cb ${c.need === 'calc' ? 'cbc' : 'cbp'}" title="${esc(c.why || '')}">${c.need === 'calc' ? 'Calc' : 'Paper'}</span>` : '';
 let cur = null, charts = [];
 const CHEV = '<svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg>';
 const BACKI = '<svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10l8 8"/></svg>';
@@ -1117,7 +1176,7 @@ const isWide = () => window.matchMedia('(min-width:900px)').matches;
 /* ---------- list rows ---------- */
 function calcRow(c, withSub) {
   const st = S.q[c.id], on = cur && cur.id === c.id && isWide();
-  return `<a class="r hasic ${on ? 'on' : ''}" href="#${c.id}"><span class="ic s${gi(c)}">${num(c)}</span><span class="rt tx0"><span class="tt">${esc(short(c))}</span>${withSub === false ? '' : `<span class="ss">${esc(c.bb)}${st ? ' · quiz ' + st[0] + '/' + st[1] : ''}</span>`}</span>${S.done[c.id] ? '<span class="ck">✓</span>' : ''}${CHEV}</a>`;
+  return `<a class="r hasic ${on ? 'on' : ''}" href="#${c.id}"><span class="ic s${gi(c)}">${num(c)}</span><span class="rt tx0"><span class="tt">${esc(short(c))}</span>${withSub === false ? '' : `<span class="ss">${esc(c.bb)}${st ? ' · quiz ' + st[0] + '/' + st[1] : ''}</span>`}</span>${BADGE(c)}${S.done[c.id] ? '<span class="ck">✓</span>' : ''}${CHEV}</a>`;
 }
 function navBar(left, title, right) { return `<div class="nb">${left || '<span></span>'}<span class="nt">${esc(title || '')}</span>${right || '<span></span>'}</div>`; }
 const backBtn = label => `<button class="back" data-back>${BACKI}<span>${esc(label)}</span></button>`;
@@ -1130,6 +1189,7 @@ function buildSide(filter) {
   if (!q) {
     h += `<div class="gh">Start here</div><div class="grp">
     <a class="r hasic" href="#order"><span class="ic big" style="--sc:var(--s1)">1→</span><span class="rt"><span class="tt">Learning order</span><span class="ss">${nd} of ${C.length} understood</span></span>${CHEV}</a>
+    <a class="r hasic" href="#shortcuts"><span class="ic big" style="--sc:var(--s5)">≡</span><span class="rt"><span class="tt">Shortcuts</span><span class="ss">All ${C.length} on one line each, with the trigger</span></span>${CHEV}</a>
     <a class="r hasic" href="#map"><span class="ic big" style="--sc:var(--s7)">◇</span><span class="rt"><span class="tt">How formulas connect</span><span class="ss">Map of what builds on what</span></span>${CHEV}</a>
     <a class="r hasic" href="#moves"><span class="ic big" style="--sc:var(--s2)">5</span><span class="rt"><span class="tt">The five moves</span><span class="ss">Every formula is one of these</span></span>${CHEV}</a></div>`;
   }
@@ -1151,13 +1211,23 @@ function route(idArg) {
   const id = typeof idArg === 'string' ? idArg : (location.hash || '#home').slice(1);
   const c = by(id), wasDetail = document.body.classList.contains('in-detail');
   if (c) { openCalc(c); document.body.classList.add('in-detail'); }
-  else if (['map', 'order', 'moves'].includes(id)) { cur = { id }; info(id); document.body.classList.add('in-detail'); }
+  else if (['map', 'order', 'moves', 'shortcuts'].includes(id)) { cur = { id }; info(id); document.body.classList.add('in-detail'); }
   else {
     cur = null; document.body.classList.remove('in-detail');
     if (wasDetail && !isWide()) { document.body.classList.add('popping'); setTimeout(() => document.body.classList.remove('popping'), 320); }
     $('#main').innerHTML = `<div class="hero-note"><div class="lt" style="margin-bottom:8px">Pick a formula</div><p>Choose one from the list. Start with 1.1 Future value.</p><p><a class="btn pri" href="#fv">Open 1.1</a></p></div>`;
   }
   const sc = $('#side').scrollTop; buildSide($('#q') ? $('#q').value : ''); $('#side').scrollTop = sc; $('#main').scrollTop = 0;
+}
+
+/* ---------- shortcuts sheet ---------- */
+let scf = 'all';
+function shortcutBody(f) {
+  return GROUPS.map((g, k) => {
+    const cs = C.filter(c => c.g === g && (f === 'all' || c.need === f));
+    if (!cs.length) return ''; const n = k + 1;
+    return `<div class="gh s${n}"><span class="ic big s${n}" style="min-width:24px;height:22px;font-size:12px;border-radius:6px">${n}</span>${esc(g)}</div><div class="grp">${cs.map(c => `<a class="r sc" href="#${c.id}"><span class="rt"><span class="fx">${esc(c.sf || c.formula)}</span><span class="ss">${esc(c.when || '')}</span></span>${BADGE(c)}${CHEV}</a>`).join('')}</div>`;
+  }).join('');
 }
 
 /* ---------- info screens ---------- */
@@ -1169,12 +1239,16 @@ function info(kind) {
   } else if (kind === 'order') {
     t = 'Learning order'; s = `One order for all ${C.length}. Each step only needs the steps before it. Read the idea, try the numbers, then use Quiz until you stop guessing.`;
     body = `<div class="grp">${PATH.map((id, k) => { const c = by(id); return `<a class="r hasic" href="#${id}"><span class="ic s${gi(c)}">${num(c)}</span><span class="rt"><span class="tt">${esc(short(c))}</span><span class="ss">Step ${k + 1} · ${esc(c.g)}</span></span>${S.done[id] ? '<span class="ck">✓</span>' : ''}${CHEV}</a>`; }).join('')}</div>`;
-  } else {
-    t = 'The five moves'; s = 'Every formula in the course is built from five simple moves. Learn the moves and the formulas stop being things to memorise.';
+  } else if (kind === 'shortcuts') {
+    const nc = C.filter(c => c.need === 'calc').length;
+    t = 'Shortcuts'; s = `All ${C.length} formulas, one line each: the short form and the trigger that tells you to reach for it. Learn the trigger, not the algebra. ${nc} need the calculator; the other ${C.length - nc} you can do on paper. Tap a line to open the full entry.`;
+    body = `<div class="seg" id="scseg"><button data-f="all">All</button><button data-f="calc">Calc</button><button data-f="paper">Paper</button></div><div id="scbody">${shortcutBody(scf)}</div><p class="gf">Calc: the arithmetic needs powers, roots or a solve, so use the calculator. Paper: simple arithmetic you can do by hand, so write it out; those are the ones that teach the idea.</p>`;
+  } else { t = 'The five moves'; s = 'Every formula in the course is built from five simple moves. Learn the moves and the formulas stop being things to memorise.';
     body = BB.map(b => `<div class="gh">${esc(b[0])}</div><div class="grp">${C.filter(c => c.bb === b[0]).map(c => calcRow(c, false)).join('')}</div><p class="gf"><b>${esc(b[1])}.</b> ${esc(b[2])}</p>`).join('');
   }
   $('#main').innerHTML = navBar(backBtn('Quant Lab'), t) + `<div class="inner"><h1 class="lt">${esc(t)}</h1><p class="sub">${esc(s)}</p>${body}</div>`;
   bindScroll($('#main')); if (kind === 'map') drawMap();
+  if (kind === 'shortcuts') { const sg = $('#scseg'); sg.style.setProperty('--i', ['all', 'calc', 'paper'].indexOf(scf)); sg.querySelectorAll('button').forEach(b => b.onclick = () => { scf = b.dataset.f; const sc = $('#main').scrollTop; info('shortcuts'); $('#main').scrollTop = sc; }); }
 }
 
 /* ---------- map ---------- */
@@ -1236,7 +1310,7 @@ function explainer(c, raw) {
 }
 function explore(c) {
   cur.seg = 'calc'; cur.quiz = null;
-  $('#body').innerHTML = explainer(c, E.defaults(c)) + `<div class="gh">Formula ${num(c)}</div><div class="grp cellpad"><p class="fm">${esc(c.formula)}</p></div><div class="gh">Your numbers</div><div class="grp" id="inp">${inputHTML(c, cur.raw)}</div><p class="gf">Percentages are plain numbers: 5 means 5%. Change anything and the result updates.</p>
+  $('#body').innerHTML = explainer(c, E.defaults(c)) + `<div class="gh">Formula ${num(c)}</div><div class="grp cellpad"><p class="fm">${esc(c.formula)}</p>${c.need ? `<div class="cbline">${BADGE(c)}<span>${esc(c.why || '')}</span></div>` : ''}</div><div class="gh">Your numbers</div><div class="grp" id="inp">${inputHTML(c, cur.raw)}</div><p class="gf">Percentages are plain numbers: 5 means 5%. Change anything and the result updates.</p>
   <div class="btns"><button class="btn" id="rs">Reset to example</button></div><div id="res"></div><div id="work"></div><div class="gh" style="color:var(--green)">Quick sanity check</div><div class="grp cellpad"><p>${esc(c.sane)}</p></div>`;
   $('#inp').querySelectorAll('[data-k]').forEach(el => { el.oninput = el.onchange = () => { cur.raw[el.dataset.k] = el.value; S.vals[c.id] = Object.assign({}, cur.raw); save(); show(c, cur.raw); }; });
   $('#rs').onclick = () => { cur.raw = E.defaults(c); delete S.vals[c.id]; save(); explore(c); };
